@@ -27,6 +27,28 @@
           "max_hp": 0.1, "damage": 0.1, "dash_speed": 0.1,
           "attack_cooldown_max": 5.0, "movement_cooldown_max": 5.0,
           "heal_amount": 0.1, "heal_range": 0.1, "aura_range": 0.1, "aura_heal": 0.1
+        },
+        "ORC_WARRIOR": {
+          "max_hp": 1.4, "damage": 1.15, "dash_speed": 0.8,
+          "attack_cooldown_max": 0.9, "movement_cooldown_max": 1.0
+        },
+        "ORC_BERSERKER": {
+          "max_hp": 1.1, "damage": 1.5, "dash_speed": 1.2,
+          "attack_cooldown_max": 0.7, "movement_cooldown_max": 0.8
+        },
+        "ORC_WARLORD": {
+          "max_hp": 1.0, "damage": 1.0, "dash_speed": 1.0,
+          "attack_cooldown_max": 1.0, "movement_cooldown_max": 1.0,
+          "shield_hp": 1.2, "shield_regen_delay": 0.8, "shield_regen_rate": 1.3
+        },
+        "ELF_RANGER": {
+          "max_hp": 0.3, "damage": 0.4, "dash_speed": 0.3,
+          "attack_cooldown_max": 2.0, "movement_cooldown_max": 3.0
+        },
+        "ELF_HEALER": {
+          "max_hp": 0.1, "damage": 0.1, "dash_speed": 0.1,
+          "attack_cooldown_max": 5.0, "movement_cooldown_max": 5.0,
+          "heal_amount": 0.1, "heal_range": 0.1, "aura_range": 0.1, "aura_heal": 0.1
         }
       }
     },
@@ -56,6 +78,28 @@
           "max_hp": 1.0, "damage": 1.0, "dash_speed": 1.0,
           "attack_cooldown_max": 1.0, "movement_cooldown_max": 1.0,
           "heal_amount": 1.0, "heal_range": 1.0, "aura_range": 1.0, "aura_heal": 1.0
+        },
+        "ORC_WARRIOR": {
+          "max_hp": 0.2, "damage": 0.2, "dash_speed": 0.2,
+          "attack_cooldown_max": 5.0, "movement_cooldown_max": 5.0
+        },
+        "ORC_BERSERKER": {
+          "max_hp": 0.1, "damage": 0.1, "dash_speed": 0.1,
+          "attack_cooldown_max": 5.0, "movement_cooldown_max": 5.0
+        },
+        "ORC_WARLORD": {
+          "max_hp": 0.1, "damage": 0.1, "dash_speed": 0.1,
+          "attack_cooldown_max": 5.0, "movement_cooldown_max": 5.0,
+          "shield_hp": 0.1, "shield_regen_delay": 5.0, "shield_regen_rate": 0.1
+        },
+        "ELF_RANGER": {
+          "max_hp": 0.9, "damage": 1.3, "dash_speed": 1.6,
+          "attack_cooldown_max": 0.6, "movement_cooldown_max": 0.5
+        },
+        "ELF_HEALER": {
+          "max_hp": 1.0, "damage": 1.0, "dash_speed": 1.2,
+          "attack_cooldown_max": 1.0, "movement_cooldown_max": 0.8,
+          "heal_amount": 1.2, "heal_range": 1.3, "aura_range": 1.4, "aura_heal": 1.5
         }
       }
     }
@@ -87,6 +131,35 @@
       "attack_cooldown_max": 120, "dash_speed": 7, "radius": 13,
       "movement_cooldown_max": 25, "line": 1,
       "heal_amount": 30, "heal_range": 110, "aura_range": 70, "aura_heal": 2
+    },
+    
+    "ORC_WARRIOR": {
+      "max_hp": 120, "damage": 30, "attack_range": 45,
+      "attack_cooldown_max": 65, "dash_speed": 7, "radius": 16,
+      "movement_cooldown_max": 25, "line": 0
+    },
+    "ORC_BERSERKER": {
+      "max_hp": 70, "damage": 35, "attack_range": 38,
+      "attack_cooldown_max": 50, "dash_speed": 10, "radius": 13,
+      "movement_cooldown_max": 15, "line": 2
+    },
+    "ORC_WARLORD": {
+      "max_hp": 250, "damage": 45, "attack_range": 55,
+      "attack_cooldown_max": 95, "dash_speed": 4.5, "radius": 24,
+      "movement_cooldown_max": 45, "line": 0,
+      "shield_hp": 100, "shield_regen_delay": 240, "shield_regen_rate": 2
+    },
+    
+    "ELF_RANGER": {
+      "max_hp": 60, "damage": 32, "attack_range": 100,
+      "attack_cooldown_max": 45, "dash_speed": 11, "radius": 11,
+      "movement_cooldown_max": 12, "line": 2
+    },
+    "ELF_HEALER": {
+      "max_hp": 85, "damage": 18, "attack_range": 95,
+      "attack_cooldown_max": 110, "dash_speed": 8, "radius": 14,
+      "movement_cooldown_max": 20, "line": 1,
+      "heal_amount": 35, "heal_range": 120, "aura_range": 80, "aura_heal": 3
     }
   },
   "army_composition": {

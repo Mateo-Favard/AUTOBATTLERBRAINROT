@@ -4,6 +4,10 @@ from core.unit_base import Unit
 from core.utils import Vector2, angle_in_cone, get_unit_stats
 from core.enums import Kingdom, UnitType
 from core.attack_animation import attack_animation_manager
+from core.registry.unit_registry import register_unit
+
+
+@register_unit(UnitType.ARCHER)
 
 
 class Archer(Unit):

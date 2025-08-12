@@ -1,0 +1,62 @@
+"""
+Auto-loader pour tous les modules avec registry
+Garantit que toutes les classes sont enregistrées automatiquement
+"""
+
+def load_all_units():
+    """Import automatique de toutes les unités pour déclencher l'enregistrement"""
+    
+    # Import des unités communes
+    from units.common import warrior, archer, assassin
+    
+    # Import des unités spéciales legacy
+    from units.special import orc_warlord, elf_healer
+    
+    # Import des unités raciales spécialisées
+    from races.orcs.units import orc_warrior, orc_berserker, orc_warlord_racial
+    from races.elves.units import elf_ranger
+    
+    print("🔄 Toutes les unités ont été chargées et enregistrées")
+
+
+def load_all_formations():
+    """Import automatique de toutes les formations"""
+    
+    # Import des formations génériques
+    from core.formations import formation_strategies
+    
+    # Import des formations raciales spécialisées
+    from races.orcs.formations import orc_formations
+    from races.elves.formations import elf_formations
+    
+    print("🔄 Toutes les formations ont été chargées et enregistrées")
+
+
+def load_all_races():
+    """Import automatique de toutes les races"""
+    
+    # Import des races pour déclencher l'enregistrement
+    from races.orcs import orc_race
+    from races.elves import elf_race
+    
+    print("🔄 Toutes les races ont été chargées et enregistrées")
+
+
+def initialize_registry():
+    """Initialise tous les registres du jeu"""
+    print("🚀 Initialisation des registres...")
+    
+    load_all_units()
+    load_all_formations()
+    load_all_races()
+    
+    # Vérifier l'état des registres
+    from core.registry.unit_registry import UnitRegistry
+    from core.formations.formation_registry import FormationRegistry
+    from core.registry.race_registry import RaceRegistry
+    
+    print(f"✅ Unités enregistrées: {len(UnitRegistry.get_registered_types())}")
+    print(f"✅ Formations enregistrées: {len(FormationRegistry.get_available_formations())}")
+    print(f"✅ Races enregistrées: {len(RaceRegistry.get_available_races())}")
+    
+    print("🎮 Système de registre racial initialisé avec succès!")

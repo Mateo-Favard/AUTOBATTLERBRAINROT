@@ -4,10 +4,30 @@ class Kingdom(Enum):
     LEFT = "LEFT"
     RIGHT = "RIGHT"
 
+class RaceType(Enum):
+    """Types de races disponibles"""
+    ORC = "ORC"
+    ELF = "ELF"
+    HUMAN = "HUMAN"        # Future extension
+    DWARF = "DWARF"        # Future extension
+    UNDEAD = "UNDEAD"      # Future extension
+
 class UnitType(Enum):
+    # Unités communes
     WARRIOR = "WARRIOR"
     ARCHER = "ARCHER"
     ASSASSIN = "ASSASSIN"
+    
+    # Unités spécifiques Orcs
+    ORC_WARRIOR = "ORC_WARRIOR"
+    ORC_BERSERKER = "ORC_BERSERKER"  # Ex-Assassin Orc
+    ORC_WARLORD = "ORC_WARLORD"
+    
+    # Unités spécifiques Elfes
+    ELF_RANGER = "ELF_RANGER"        # Ex-Assassin Elfe
+    ELF_HEALER = "ELF_HEALER"
+    
+    # Legacy (pour compatibilité)
     WARLORD = "WARLORD"
     HEALER = "HEALER"
     
@@ -19,8 +39,25 @@ class BattleState(Enum):
 
 class FormationType(Enum):
     """Types de formations disponibles"""
+    # Formations génériques
     LINES = "LINES"           # Formation en lignes horizontales
     GRID = "GRID"             # Formation en grille militaire
     TRIANGLE = "TRIANGLE"     # Formation en triangle/V
     WEDGE = "WEDGE"           # Formation en coin d'attaque
     CIRCLE = "CIRCLE"         # Formation défensive en cercle
+    
+    # Formations spécifiques Orcs
+    ORC_HORDE = "ORC_HORDE"         # Horde sauvage
+    ORC_WALL = "ORC_WALL"           # Mur de boucliers
+    ORC_WEDGE = "ORC_WEDGE"         # Coin brutal
+    
+    # Formations spécifiques Elfes
+    ELF_CRESCENT = "ELF_CRESCENT"   # Croissant tactique
+    ELF_CIRCLE = "ELF_CIRCLE"       # Cercle magique
+    ELF_SKIRMISH = "ELF_SKIRMISH"   # Escarmouche mobile
+
+class RacialFormationType(Enum):
+    """Types de formations par stance tactique"""
+    AGGRESSIVE = "AGGRESSIVE"    # Formation offensive
+    DEFENSIVE = "DEFENSIVE"      # Formation défensive
+    BALANCED = "BALANCED"        # Formation équilibrée
