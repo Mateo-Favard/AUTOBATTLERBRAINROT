@@ -119,6 +119,10 @@ class OrcBerserker(Unit):
             self.pos, target.pos, self.attack_range, self.kingdom, "berserker"
         )
         
+        # Déclencher l'animation d'arme (plus rapide pour les berserkers)
+        from core.weapon_system import weapon_system
+        weapon_system.trigger_attack_animation(self, 12)
+        
         damage = int(self.damage * self.rage_damage_bonus[self.rage_level])
         
         # Bonus backstab massif
@@ -199,22 +203,8 @@ class OrcBerserker(Unit):
             self.rage_level = min(3, self.rage_level + 1)
     
     def draw_specific_elements(self, screen, pos_int):
-        """Éléments visuels du berserker avec rage"""
+        """Éléments visuels du berserker avec rage (sans armes)"""
         from config.settings import WHITE
-        
-        # Armes doubles (haches ou épées)
-        weapon_offset = 8
-        
-        # Arme principale
-        main_x = int(self.pos.x + self.facing.x * (self.radius + weapon_offset))
-        main_y = int(self.pos.y + self.facing.y * (self.radius + weapon_offset))
-        pygame.draw.line(screen, (120, 60, 0), pos_int, (main_x, main_y), 3)
-        
-        # Arme secondaire (angle légèrement différent)
-        side_facing = Vector2(-self.facing.y * 0.3 + self.facing.x, self.facing.x * 0.3 + self.facing.y)
-        side_x = int(self.pos.x + side_facing.x * (self.radius + weapon_offset - 2))
-        side_y = int(self.pos.y + side_facing.y * (self.radius + weapon_offset - 2))
-        pygame.draw.line(screen, (120, 60, 0), pos_int, (side_x, side_y), 3)
         
         # Effet de rage visuel
         if self.rage_level > 0:

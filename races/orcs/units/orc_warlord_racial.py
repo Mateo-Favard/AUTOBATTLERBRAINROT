@@ -86,6 +86,10 @@ class OrcWarlordRacial(Unit):
             self.pos, target.pos, self.attack_range, self.kingdom, "orc_warlord"
         )
         
+        # Déclencher l'animation d'arme (lente et puissante pour les warlords)
+        from core.weapon_system import weapon_system
+        weapon_system.trigger_attack_animation(self, 25)
+        
         damage = self.damage
         
         # Bonus raciaux contre Elfes

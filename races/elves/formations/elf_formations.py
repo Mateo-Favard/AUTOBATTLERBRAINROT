@@ -93,7 +93,15 @@ class ElfCrescentFormation(FormationStrategy):
             pos = Vector2(center.x - 30 * arc_direction, center.y + offset_y)
             positions.append((pos, unit_type))
         
-        return positions
+        # Vérification de sécurité pour éviter les spawns hors limites
+        safe_positions = []
+        for pos, unit_type in positions:
+            margin = 30
+            safe_x = max(left + margin, min(pos.x, right - margin))
+            safe_y = max(top + margin, min(pos.y, bottom - margin))
+            safe_positions.append((Vector2(safe_x, safe_y), unit_type))
+        
+        return safe_positions
 
 
 @register_formation(FormationType.ELF_CIRCLE)
@@ -167,7 +175,15 @@ class ElfCircleFormation(FormationStrategy):
                 y = center.y + radius * math.sin(angle)
                 positions.append((Vector2(x, y), unit_type))
         
-        return positions
+        # Vérification de sécurité pour éviter les spawns hors limites
+        safe_positions = []
+        for pos, unit_type in positions:
+            margin = 30
+            safe_x = max(left + margin, min(pos.x, right - margin))
+            safe_y = max(top + margin, min(pos.y, bottom - margin))
+            safe_positions.append((Vector2(safe_x, safe_y), unit_type))
+        
+        return safe_positions
 
 
 @register_formation(FormationType.ELF_SKIRMISH)
@@ -255,4 +271,12 @@ class ElfSkirmishFormation(FormationStrategy):
             
             positions.append((Vector2(x, y), unit_type))
         
-        return positions
+        # Vérification de sécurité pour éviter les spawns hors limites
+        safe_positions = []
+        for pos, unit_type in positions:
+            margin = 30
+            safe_x = max(left + margin, min(pos.x, right - margin))
+            safe_y = max(top + margin, min(pos.y, bottom - margin))
+            safe_positions.append((Vector2(safe_x, safe_y), unit_type))
+        
+        return safe_positions

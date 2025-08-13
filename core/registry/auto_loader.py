@@ -7,14 +7,14 @@ def load_all_units():
     """Import automatique de toutes les unités pour déclencher l'enregistrement"""
     
     # Import des unités communes
-    from units.common import warrior, archer, assassin
+    from units.common import Warrior, Archer, Assassin
     
     # Import des unités spéciales legacy
-    from units.special import orc_warlord, elf_healer
     
     # Import des unités raciales spécialisées
     from races.orcs.units import orc_warrior, orc_berserker, orc_warlord_racial
-    from races.elves.units import elf_ranger
+    from races.elves.units import elf_ranger, elf_healer_racial
+    from races.dwarfs.units import dwarf_guardian, dwarf_ballista, dwarf_crossbowman
     
     print("🔄 Toutes les unités ont été chargées et enregistrées")
 
@@ -28,6 +28,7 @@ def load_all_formations():
     # Import des formations raciales spécialisées
     from races.orcs.formations import orc_formations
     from races.elves.formations import elf_formations
+    from races.dwarfs.formations import dwarf_formations
     
     print("🔄 Toutes les formations ont été chargées et enregistrées")
 
@@ -38,6 +39,7 @@ def load_all_races():
     # Import des races pour déclencher l'enregistrement
     from races.orcs import orc_race
     from races.elves import elf_race
+    from races.dwarfs import dwarf_race
     
     print("🔄 Toutes les races ont été chargées et enregistrées")
 

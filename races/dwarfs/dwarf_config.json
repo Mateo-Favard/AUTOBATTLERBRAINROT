@@ -1,0 +1,115 @@
+{
+  "race_info": {
+    "name": "Royaume Nain",
+    "color": [180, 140, 100],
+    "description": "Maîtres forgerons des montagnes, spécialistes de la défense et de l'artillerie lourde"
+  },
+  
+  "base_units": {
+    "DWARF_GUARDIAN": {
+      "max_hp": 180, "damage": 30, "attack_range": 35,
+      "attack_cooldown_max": 90, "dash_speed": 3, "radius": 18,
+      "movement_cooldown_max": 50, "line": 0,
+      "shield_hp": 60, "shield_regen_delay": 360, "shield_regen_rate": 1
+    },
+    "DWARF_BALLISTA": {
+      "max_hp": 300, "damage": 80, "attack_range": 800,
+      "attack_cooldown_max": 150, "dash_speed": 0, "radius": 25,
+      "movement_cooldown_max": 999, "line": 1,
+      "is_immobile": true, "siege_weapon": true
+    },
+    "DWARF_CROSSBOWMAN": {
+      "max_hp": 120, "damage": 35, "attack_range": 110,
+      "attack_cooldown_max": 130, "dash_speed": 4, "radius": 14,
+      "movement_cooldown_max": 40, "line": 1,
+      "piercing_shot": true
+    }
+  },
+  
+  "unit_modifiers": {
+    "WARRIOR": {
+      "max_hp": 1.6, "damage": 1.3, "dash_speed": 0.6,
+      "attack_cooldown_max": 1.8, "movement_cooldown_max": 1.5
+    },
+    "ARCHER": {
+      "max_hp": 1.3, "damage": 1.4, "dash_speed": 0.7,
+      "attack_cooldown_max": 1.6, "movement_cooldown_max": 1.3
+    },
+    "ASSASSIN": {
+      "max_hp": 1.1, "damage": 0.8, "dash_speed": 0.8,
+      "attack_cooldown_max": 1.4, "movement_cooldown_max": 1.2
+    },
+    "DWARF_GUARDIAN": {
+      "max_hp": 1.0, "damage": 1.0, "dash_speed": 1.0,
+      "attack_cooldown_max": 1.0, "movement_cooldown_max": 1.0,
+      "shield_hp": 1.0, "shield_regen_delay": 1.0, "shield_regen_rate": 1.0
+    },
+    "DWARF_BALLISTA": {
+      "max_hp": 1.0, "damage": 1.0, "dash_speed": 1.0,
+      "attack_cooldown_max": 1.0, "movement_cooldown_max": 1.0
+    },
+    "DWARF_CROSSBOWMAN": {
+      "max_hp": 1.0, "damage": 1.0, "dash_speed": 1.0,
+      "attack_cooldown_max": 1.0, "movement_cooldown_max": 1.0
+    },
+    "ORC_WARRIOR": {
+      "max_hp": 0.8, "damage": 0.7, "dash_speed": 1.5,
+      "attack_cooldown_max": 0.6, "movement_cooldown_max": 0.7
+    },
+    "ORC_BERSERKER": {
+      "max_hp": 0.6, "damage": 0.8, "dash_speed": 1.8,
+      "attack_cooldown_max": 0.5, "movement_cooldown_max": 0.6
+    },
+    "ORC_WARLORD": {
+      "max_hp": 0.7, "damage": 0.8, "dash_speed": 1.3,
+      "attack_cooldown_max": 0.7, "movement_cooldown_max": 0.8,
+      "shield_hp": 0.5, "shield_regen_delay": 1.5, "shield_regen_rate": 0.7
+    },
+    "ELF_RANGER": {
+      "max_hp": 0.5, "damage": 0.6, "dash_speed": 1.8,
+      "attack_cooldown_max": 0.4, "movement_cooldown_max": 0.5
+    },
+    "ELF_HEALER": {
+      "max_hp": 0.7, "damage": 0.8, "dash_speed": 1.4,
+      "attack_cooldown_max": 0.8, "movement_cooldown_max": 0.9,
+      "heal_amount": 0.8, "heal_range": 0.9, "aura_range": 0.8, "aura_heal": 0.7
+    },
+    "WARLORD": {
+      "max_hp": 1.4, "damage": 1.2, "dash_speed": 0.5,
+      "attack_cooldown_max": 1.7, "movement_cooldown_max": 1.6,
+      "shield_hp": 1.5, "shield_regen_delay": 0.8, "shield_regen_rate": 1.2
+    },
+    "HEALER": {
+      "max_hp": 1.1, "damage": 0.9, "dash_speed": 0.8,
+      "attack_cooldown_max": 1.3, "movement_cooldown_max": 1.2,
+      "heal_amount": 0.9, "heal_range": 0.9, "aura_range": 0.8, "aura_heal": 0.8
+    }
+  },
+  
+  "army_compositions": {
+    "aggressive": {
+      "DWARF_GUARDIAN": 2,
+      "DWARF_BALLISTA": 2,
+      "DWARF_CROSSBOWMAN": 2,
+      "WARRIOR": 2
+    },
+    "defensive": {
+      "DWARF_GUARDIAN": 3,
+      "DWARF_BALLISTA": 3,
+      "DWARF_CROSSBOWMAN": 1,
+      "WARRIOR": 1
+    },
+    "balanced": {
+      "DWARF_GUARDIAN": 2,
+      "DWARF_BALLISTA": 2,
+      "DWARF_CROSSBOWMAN": 2,
+      "WARRIOR": 1
+    }
+  },
+  
+  "formations": {
+    "aggressive": "DWARF_FORTRESS",
+    "defensive": "DWARF_PHALANX",
+    "balanced": "DWARF_BASTION"
+  }
+}

@@ -41,6 +41,11 @@ class RacialGameEngine:
         self.winner: Optional[Kingdom] = None
         self.end_timer = 0
         
+        # Timer de bataille pour mesurer la durée
+        self.battle_timer = 0
+        self.battle_start_time = 0
+        self.battle_duration = 0
+        
         # *** SURFACE FIGÉE POUR LE DÉCOMPTE ***
         self.frozen_background = None
         
@@ -70,6 +75,7 @@ class RacialGameEngine:
         self.battle_ended = False
         self.winner = None
         self.end_timer = 0
+        self.battle_timer = 0  # Reset du timer
         
         # *** CRÉER UNE CAPTURE DE L'ÉTAT INITIAL ***
         self._create_frozen_background()
@@ -229,11 +235,14 @@ class RacialGameEngine:
         elif self.battle_state == BattleState.FIGHTING:
             # Logique de combat normale
             self._update_combat()
+            
+            # Mise à jour du timer de bataille
+            self.battle_timer += 1
         
         elif self.battle_state == BattleState.ENDED:
             # Gestion de fin de combat
             self.end_timer += 1
-            if self.end_timer > 180:  # 3 secondes d'attente
+            if self.end_timer > 270:  # 4.5 secondes d'attente (plus de temps pour analyser)
                 self.setup_battle()  # Nouveau combat avec décompte
     
     def _update_combat(self):
@@ -246,6 +255,10 @@ class RacialGameEngine:
         # Mise à jour des animations d'attaque
         from core.attack_animation import attack_animation_manager
         attack_animation_manager.update()
+        
+        # Mise à jour des animations d'armes
+        from core.weapon_system import weapon_system
+        weapon_system.update_weapon_animations()
         
         # Mise à jour des projectiles
         for projectile in self.projectiles[:]:
@@ -274,9 +287,32 @@ class RacialGameEngine:
                       unit.kingdom != projectile.team and
                       (unit.pos - projectile.pos).length() < (unit.radius + 4)):
                     
-                    unit.take_damage(projectile.damage)
-                    self.projectiles.remove(projectile)
-                    break
+                    # Vérifier si c'est un projectile perçant
+                    is_piercing = hasattr(projectile, 'piercing') and projectile.piercing
+                    is_ballista = hasattr(projectile, 'area_radius')
+                    
+                    if is_piercing and hasattr(projectile, 'targets_hit'):
+                        # Projectile perçant (arbalète) - peut toucher plusieurs unités
+                        if unit not in projectile.targets_hit:
+                            unit.take_damage(projectile.damage)
+                            projectile.targets_hit.append(unit)
+                            
+                            # Supprimer si trop de cibles touchées
+                            if len(projectile.targets_hit) >= 3:
+                                self.projectiles.remove(projectile)
+                                break
+                    
+                    elif is_ballista:
+                        # Projectile de baliste - dégâts d'aire
+                        self._handle_ballista_impact(projectile, unit)
+                        self.projectiles.remove(projectile)
+                        break
+                    
+                    else:
+                        # Projectile normal
+                        unit.take_damage(projectile.damage)
+                        self.projectiles.remove(projectile)
+                        break
         
         # Résolution des collisions entre unités
         for i in range(len(self.units)):
@@ -300,10 +336,29 @@ class RacialGameEngine:
             self.battle_state = BattleState.ENDED
             self.end_timer = 0
             
+            # Calculer et afficher la durée de la bataille
+            self.battle_duration = self.battle_timer / 60.0  # Convertir en secondes
+            print(f"🏆 Bataille terminée ! Durée: {self.battle_duration:.1f}s")
+            
             # Suppression immédiate des survivants
             survivors = right_alive if self.winner == Kingdom.RIGHT else left_alive
             for unit in survivors:
                 unit.is_alive = False
+    
+    def _handle_ballista_impact(self, projectile, impact_unit):
+        """Gère l'impact d'un projectile de baliste avec dégâts d'aire"""
+        # Dégâts directs sur la cible principale
+        impact_unit.take_damage(projectile.damage)
+        
+        # Dégâts d'aire sur les unités proches
+        area_radius = getattr(projectile, 'area_radius', 25)
+        area_damage = int(projectile.damage * 0.6)  # 60% des dégâts principaux
+        
+        for unit in self.units:
+            if (unit.is_alive and unit != impact_unit and
+                unit.kingdom != projectile.team and
+                (unit.pos - projectile.pos).length() <= area_radius):
+                unit.take_damage(area_damage)
     
     def draw(self):
         """Dessine le jeu selon l'état SANS clignotement"""

@@ -1,0 +1,99 @@
+{
+  "race_info": {
+    "name": "Clan des Orcs",
+    "color": [120, 200, 120],
+    "description": "Guerriers brutaux privilégiant la force brute et les attaques frontales massives"
+  },
+  
+  "base_units": {
+    "ORC_WARRIOR": {
+      "max_hp": 120, "damage": 30, "attack_range": 45,
+      "attack_cooldown_max": 95, "dash_speed": 5, "radius": 16,
+      "movement_cooldown_max": 35, "line": 0
+    },
+    "ORC_BERSERKER": {
+      "max_hp": 70, "damage": 25, "attack_range": 38,
+      "attack_cooldown_max": 70, "dash_speed": 7, "radius": 13,
+      "movement_cooldown_max": 20, "line": 2
+    },
+    "ORC_WARLORD": {
+      "max_hp": 250, "damage": 45, "attack_range": 55,
+      "attack_cooldown_max": 125, "dash_speed": 3.5, "radius": 24,
+      "movement_cooldown_max": 55, "line": 0,
+      "shield_hp": 120, "shield_regen_delay": 200, "shield_regen_rate": 2
+    }
+  },
+  
+  "unit_modifiers": {
+    "WARRIOR": {
+      "max_hp": 1.2, "damage": 1.1, "dash_speed": 0.9,
+      "attack_cooldown_max": 1.0, "movement_cooldown_max": 1.1
+    },
+    "ARCHER": {
+      "max_hp": 0.9, "damage": 1.3, "dash_speed": 0.8,
+      "attack_cooldown_max": 0.9, "movement_cooldown_max": 1.0
+    },
+    "ASSASSIN": {
+      "max_hp": 0.8, "damage": 1.0, "dash_speed": 1.0,
+      "attack_cooldown_max": 1.0, "movement_cooldown_max": 0.9
+    },
+    "ORC_WARRIOR": {
+      "max_hp": 1.4, "damage": 1.15, "dash_speed": 0.8,
+      "attack_cooldown_max": 0.9, "movement_cooldown_max": 1.0
+    },
+    "ORC_BERSERKER": {
+      "max_hp": 1.1, "damage": 1.5, "dash_speed": 1.2,
+      "attack_cooldown_max": 0.7, "movement_cooldown_max": 0.8
+    },
+    "ORC_WARLORD": {
+      "max_hp": 1.0, "damage": 1.0, "dash_speed": 1.0,
+      "attack_cooldown_max": 1.0, "movement_cooldown_max": 1.0,
+      "shield_hp": 1.2, "shield_regen_delay": 0.8, "shield_regen_rate": 1.3
+    },
+    "ELF_RANGER": {
+      "max_hp": 0.2, "damage": 0.2, "dash_speed": 0.2,
+      "attack_cooldown_max": 5.0, "movement_cooldown_max": 5.0
+    },
+    "ELF_HEALER": {
+      "max_hp": 0.1, "damage": 0.1, "dash_speed": 0.1,
+      "attack_cooldown_max": 5.0, "movement_cooldown_max": 5.0,
+      "heal_amount": 0.1, "heal_range": 0.1, "aura_range": 0.1, "aura_heal": 0.1
+    },
+    "WARLORD": {
+      "max_hp": 1.0, "damage": 1.0, "dash_speed": 1.0,
+      "attack_cooldown_max": 1.0, "movement_cooldown_max": 1.0,
+      "shield_hp": 1.0, "shield_regen_delay": 1.0, "shield_regen_rate": 1.0
+    },
+    "HEALER": {
+      "max_hp": 0.1, "damage": 0.1, "dash_speed": 0.1,
+      "attack_cooldown_max": 5.0, "movement_cooldown_max": 5.0,
+      "heal_amount": 0.1, "heal_range": 0.1, "aura_range": 0.1, "aura_heal": 0.1
+    }
+  },
+  
+  "army_compositions": {
+    "aggressive": {
+      "ORC_WARRIOR": 4,
+      "ORC_BERSERKER": 1,
+      "ARCHER": 3,
+      "ORC_WARLORD": 1
+    },
+    "defensive": {
+      "ORC_WARRIOR": 2,
+      "ARCHER": 3,
+      "ORC_WARLORD": 2
+    },
+    "balanced": {
+      "ORC_WARRIOR": 2,
+      "ARCHER": 2,
+      "ORC_BERSERKER": 2,
+      "ORC_WARLORD": 1
+    }
+  },
+  
+  "formations": {
+    "aggressive": "ORC_HORDE",
+    "defensive": "ORC_WALL", 
+    "balanced": "ORC_WEDGE"
+  }
+}

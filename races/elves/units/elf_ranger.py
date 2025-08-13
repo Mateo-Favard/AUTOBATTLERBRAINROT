@@ -228,20 +228,6 @@ class ElfRanger(Unit):
         """Éléments visuels du ranger avec effets"""
         from config.settings import WHITE
         
-        # Arc elfique
-        bow_end_x = int(self.pos.x + self.facing.x * (self.radius + 8))
-        bow_end_y = int(self.pos.y + self.facing.y * (self.radius + 8))
-        
-        # Arc courbé
-        bow_side_x = int(self.pos.x + self.facing.y * 4)
-        bow_side_y = int(self.pos.y - self.facing.x * 4)
-        bow_side2_x = int(self.pos.x - self.facing.y * 4)
-        bow_side2_y = int(self.pos.y + self.facing.x * 4)
-        
-        pygame.draw.line(screen, (139, 69, 19), (bow_side_x, bow_side_y), (bow_end_x, bow_end_y), 2)
-        pygame.draw.line(screen, (139, 69, 19), (bow_side2_x, bow_side2_y), (bow_end_x, bow_end_y), 2)
-        pygame.draw.line(screen, (200, 200, 200), (bow_side_x, bow_side_y), (bow_side2_x, bow_side2_y), 1)
-        
         # Effet de camouflage
         if self.camouflage_duration > 0:
             # Silhouette translucide
@@ -259,9 +245,3 @@ class ElfRanger(Unit):
                              (self.radius * 1.5, self.radius * 1.5), self.radius + 5)
             screen.blit(dodge_surface, (pos_int[0] - self.radius * 1.5, pos_int[1] - self.radius * 1.5))
         
-        # Indicateur cibles marquées
-        if (self.marked_targets and hasattr(self, 'target') and self.target and 
-            self.target in self.marked_targets):
-            # Ligne vers la cible marquée
-            target_pos = (int(self.target.pos.x), int(self.target.pos.y))
-            pygame.draw.line(screen, (255, 200, 0), pos_int, target_pos, 1)

@@ -77,6 +77,10 @@ class OrcWarrior(Unit):
             self.pos, target.pos, self.attack_range, self.kingdom, "brutal"
         )
         
+        # Déclencher l'animation d'arme
+        from core.weapon_system import weapon_system
+        weapon_system.trigger_attack_animation(self, 20)  # Animation plus longue pour les Orcs
+        
         damage = self.damage
         
         # Bonus de rage
@@ -126,21 +130,8 @@ class OrcWarrior(Unit):
         return result
     
     def draw_specific_elements(self, screen, pos_int):
-        """Éléments visuels spécifiques au guerrier Orc"""
+        """Éléments visuels spécifiques au guerrier Orc (sans armes)"""
         from config.settings import WHITE
-        
-        # Hache de guerre
-        axe_end_x = int(self.pos.x + self.facing.x * (self.radius + 6))
-        axe_end_y = int(self.pos.y + self.facing.y * (self.radius + 6))
-        pygame.draw.line(screen, (150, 75, 0), pos_int, (axe_end_x, axe_end_y), 4)  # Manche brun
-        
-        # Lame de hache
-        blade_size = 8
-        pygame.draw.polygon(screen, (180, 180, 180), [
-            (axe_end_x - blade_size, axe_end_y - blade_size//2),
-            (axe_end_x + blade_size, axe_end_y),
-            (axe_end_x - blade_size, axe_end_y + blade_size//2)
-        ])
         
         # Effet de rage visuel
         if self.is_in_rage():

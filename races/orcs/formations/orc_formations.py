@@ -190,4 +190,13 @@ class OrcWedgeFormation(FormationStrategy):
                 pos = Vector2(base_x + offset_x, center_y + offset_y)
                 positions.append((pos, unit_type))
         
-        return positions
+        # Vérification de sécurité pour éviter les spawns hors limites
+        safe_positions = []
+        left, top, right, bottom = arena_bounds
+        for pos, unit_type in positions:
+            margin = 30
+            safe_x = max(left + margin, min(pos.x, right - margin))
+            safe_y = max(top + margin, min(pos.y, bottom - margin))
+            safe_positions.append((Vector2(safe_x, safe_y), unit_type))
+        
+        return safe_positions

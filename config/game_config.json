@@ -1,0 +1,69 @@
+{
+  "game_settings": {
+    "window_width": 800,
+    "window_height": 800,
+    "arena_width": 500,
+    "arena_height": 600,
+    "fps": 60,
+    "game_speed_multiplier": 1,
+    "battle_duration_target": 35
+  },
+  
+  "balance_settings": {
+    "unit_speed_global": 0.35,
+    "attack_cooldown_global": 2,
+    "movement_cooldown_global": 12,
+    "damage_global": 0.8,
+    "hp_global": 1.2
+  },
+  
+  "generic_units": {
+    "WARRIOR": {
+      "max_hp": 100, "damage": 25, "attack_range": 40,
+      "attack_cooldown_max": 90, "dash_speed": 6, "radius": 15,
+      "movement_cooldown_max": 30, "line": 0
+    },
+    "ARCHER": {
+      "max_hp": 70, "damage": 20, "attack_range": 300,
+      "attack_cooldown_max": 120, "dash_speed": 5, "radius": 12,
+      "movement_cooldown_max": 25, "line": 1,
+      "strafe_timeout": 180, "strafe_cooldown": 30
+    },
+    "ASSASSIN": {
+      "max_hp": 55, "damage": 30, "attack_range": 34,
+      "attack_cooldown_max": 75, "dash_speed": 7, "radius": 12,
+      "movement_cooldown_max": 20, "line": 2
+    },
+    "WARLORD": {
+      "max_hp": 200, "damage": 40, "attack_range": 50,
+      "attack_cooldown_max": 120, "dash_speed": 4, "radius": 22,
+      "movement_cooldown_max": 50, "line": 0,
+      "shield_hp": 80, "shield_regen_delay": 300, "shield_regen_rate": 1
+    },
+    "HEALER": {
+      "max_hp": 80, "damage": 15, "attack_range": 90,
+      "attack_cooldown_max": 150, "dash_speed": 6, "radius": 13,
+      "movement_cooldown_max": 35, "line": 1,
+      "heal_amount": 30, "heal_range": 400, "aura_range": 120, "aura_heal": 2
+    }
+  },
+  
+  "default_army_composition": {
+    "WARRIOR": 3,
+    "ARCHER": 2,
+    "ASSASSIN": 1,
+    "WARLORD": 1,
+    "HEALER": 1
+  },
+  
+  "kingdom_race_assignments": {
+    "LEFT": "ORC",
+    "RIGHT": "ELF"
+  },
+  
+  "available_races": {
+    "ORC": "Clan des Orcs",
+    "ELF": "Conclave Elfique", 
+    "DWARF": "Royaume Nain"
+  }
+}

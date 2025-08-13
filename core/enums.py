@@ -27,6 +27,11 @@ class UnitType(Enum):
     ELF_RANGER = "ELF_RANGER"        # Ex-Assassin Elfe
     ELF_HEALER = "ELF_HEALER"
     
+    # Unités spécifiques Nains
+    DWARF_GUARDIAN = "DWARF_GUARDIAN"      # Guerrier avec bouclier
+    DWARF_BALLISTA = "DWARF_BALLISTA"      # Baliste immobile
+    DWARF_CROSSBOWMAN = "DWARF_CROSSBOWMAN" # Arbalétrier
+    
     # Legacy (pour compatibilité)
     WARLORD = "WARLORD"
     HEALER = "HEALER"
@@ -55,6 +60,11 @@ class FormationType(Enum):
     ELF_CRESCENT = "ELF_CRESCENT"   # Croissant tactique
     ELF_CIRCLE = "ELF_CIRCLE"       # Cercle magique
     ELF_SKIRMISH = "ELF_SKIRMISH"   # Escarmouche mobile
+    
+    # Formations spécifiques Nains
+    DWARF_FORTRESS = "DWARF_FORTRESS"   # Forteresse défensive
+    DWARF_PHALANX = "DWARF_PHALANX"     # Phalange blindée
+    DWARF_BASTION = "DWARF_BASTION"     # Bastion équilibré
 
 class RacialFormationType(Enum):
     """Types de formations par stance tactique"""
