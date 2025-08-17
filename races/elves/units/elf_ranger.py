@@ -228,7 +228,10 @@ class ElfRanger(Unit):
         """Éléments visuels du ranger avec effets"""
         from config.settings import WHITE
         
-        # Effet de camouflage
+        # D'abord afficher l'arme (appel à la méthode parent)
+        super().draw_specific_elements(screen, pos_int)
+        
+        # Puis ajouter les effets visuels spécifiques
         if self.camouflage_duration > 0:
             # Silhouette translucide
             alpha = max(50, 255 - self.camouflage_duration * 2)

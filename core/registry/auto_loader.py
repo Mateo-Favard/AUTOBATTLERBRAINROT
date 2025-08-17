@@ -48,6 +48,10 @@ def initialize_registry():
     """Initialise tous les registres du jeu"""
     print("🚀 Initialisation des registres...")
     
+    # IMPORTANT : Charger les configurations d'abord
+    from core.config_manager import ConfigManager
+    ConfigManager.load_all_configs()
+    
     load_all_units()
     load_all_formations()
     load_all_races()
@@ -61,4 +65,12 @@ def initialize_registry():
     print(f"✅ Formations enregistrées: {len(FormationRegistry.get_available_formations())}")
     print(f"✅ Races enregistrées: {len(RaceRegistry.get_available_races())}")
     
-    print("🎮 Système de registre racial initialisé avec succès!")
+    # Afficher les races assignées aux royaumes
+    assignments = RaceRegistry.get_kingdom_assignments()
+    print("\n👑 Assignations des royaumes:")
+    for kingdom, race_type in assignments.items():
+        race = RaceRegistry.get_race(race_type)
+        if race:
+            print(f"   {kingdom.value}: {race.name} (couleur: {race.color})")
+    
+    print("\n🎮 Système de registre racial initialisé avec succès!")

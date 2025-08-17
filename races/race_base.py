@@ -94,7 +94,7 @@ class RaceBase(ABC):
             "type": self.race_type.value,
             "name": self.name,
             "description": self.description,
-            "color": self.color,
+            "color": list(self.color) if isinstance(self.color, tuple) else self.color,
             "available_formations": [f.value for f in self.available_formations],
             "army_compositions": list(self.army_compositions.keys()),
             "stat_modifiers": self.stat_modifiers

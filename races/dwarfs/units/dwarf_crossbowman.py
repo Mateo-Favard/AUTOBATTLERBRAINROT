@@ -174,7 +174,10 @@ class DwarfCrossbowman(Unit):
         """Éléments visuels de l'arbalétrier nain (sans armes)"""
         from config.settings import WHITE
         
-        # Indicateur formation (nombre d'alliés arbalétriers proches)
+        # D'abord afficher l'arme (appel à la méthode parent)
+        super().draw_specific_elements(screen, pos_int)
+        
+        # Puis ajouter les effets visuels spécifiques
         if self.formation_bonus > 0:
             formation_color = (180, 140, 100)
             for i in range(self.formation_bonus):

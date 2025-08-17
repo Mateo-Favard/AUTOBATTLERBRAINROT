@@ -153,7 +153,10 @@ class DwarfBallista(Unit):
         """Éléments visuels de la baliste naine (sans armes)"""
         from config.settings import WHITE, GRAY
         
-        # Base de la baliste
+        # D'abord afficher l'arme (appel à la méthode parent)
+        super().draw_specific_elements(screen, pos_int)
+        
+        # Puis ajouter les effets visuels spécifiques
         base_radius = self.radius + 5
         pygame.draw.circle(screen, (80, 60, 40), pos_int, base_radius, 5)
         

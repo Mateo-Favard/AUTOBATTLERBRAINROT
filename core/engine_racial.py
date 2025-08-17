@@ -117,10 +117,21 @@ class RacialGameEngine:
             
             if race_type:
                 race_info = RaceManager.get_race_info(race_type)
-                race_name = race_info["name"]
-                race_color = tuple(race_info["color"])
+                if race_info:
+                    race_name = race_info.get("name", f"Race {race_type.value}")
+                    race_color_data = race_info.get("color", [255, 255, 255])
+                    # Convertir en tuple si c'est une liste
+                    race_color = tuple(race_color_data) if isinstance(race_color_data, list) else race_color_data
+                else:
+                    # Si race_info est None, utiliser les valeurs par défaut du type
+                    race_name = f"Race {race_type.value}"
+                    race_color = WHITE
             else:
-                race_name = "Royaume Inconnu"
+                race_name = "Royaume Sans Race"
+                race_color = WHITE
+            
+            # S'assurer que la couleur est bien un tuple RGB valide
+            if not isinstance(race_color, tuple) or len(race_color) != 3:
                 race_color = WHITE
             
             title_text = self.display.title_font.render(race_name, True, race_color)
@@ -242,7 +253,7 @@ class RacialGameEngine:
         elif self.battle_state == BattleState.ENDED:
             # Gestion de fin de combat
             self.end_timer += 1
-            if self.end_timer > 270:  # 4.5 secondes d'attente (plus de temps pour analyser)
+            if self.end_timer > 180:  # 3 secondes d'attente
                 self.setup_battle()  # Nouveau combat avec décompte
     
     def _update_combat(self):
@@ -255,10 +266,6 @@ class RacialGameEngine:
         # Mise à jour des animations d'attaque
         from core.attack_animation import attack_animation_manager
         attack_animation_manager.update()
-        
-        # Mise à jour des animations d'armes
-        from core.weapon_system import weapon_system
-        weapon_system.update_weapon_animations()
         
         # Mise à jour des projectiles
         for projectile in self.projectiles[:]:

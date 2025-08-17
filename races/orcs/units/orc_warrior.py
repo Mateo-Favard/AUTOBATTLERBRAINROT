@@ -35,6 +35,20 @@ class OrcWarrior(Unit):
         self.last_war_cry = 0
         self.war_cry_cooldown = 300  # 5 secondes
     
+    def get_weapon_size_multiplier(self) -> float:
+        """Arme plus grande pour les Orcs, encore plus grande en rage"""
+        # Vérifier que rage_threshold existe avant de l'utiliser
+        if hasattr(self, 'rage_threshold') and self.is_in_rage():
+            return 1.8  # Très grande en rage
+        return 1.6  # Grande normalement
+    
+    def get_weapon_offset(self) -> tuple:
+        """Position de l'arme personnalisée pour les Orcs"""
+        # Vérifier que rage_threshold existe avant de l'utiliser
+        if hasattr(self, 'rage_threshold') and self.is_in_rage():
+            return (12, -3)  # Plus loin et plus haute en rage
+        return (8, -2)  # Position normale
+    
     def get_target(self, all_units: List[Unit]) -> Optional[Unit]:
         """Cible prioritairement les unités fragiles"""
         enemies = [u for u in all_units if u.kingdom != self.kingdom and u.is_alive]
@@ -76,10 +90,6 @@ class OrcWarrior(Unit):
         attack_animation_manager.add_attack_animation(
             self.pos, target.pos, self.attack_range, self.kingdom, "brutal"
         )
-        
-        # Déclencher l'animation d'arme
-        from core.weapon_system import weapon_system
-        weapon_system.trigger_attack_animation(self, 20)  # Animation plus longue pour les Orcs
         
         damage = self.damage
         
@@ -130,11 +140,45 @@ class OrcWarrior(Unit):
         return result
     
     def draw_specific_elements(self, screen, pos_int):
-        """Éléments visuels spécifiques au guerrier Orc (sans armes)"""
+        """Éléments visuels spécifiques au guerrier Orc"""
         from config.settings import WHITE
         
+        # D'abord afficher l'arme (appel à la méthode parent)
+        super().draw_specific_elements(screen, pos_int)
+        
+        # Puis ajouter les effets visuels spécifiques
         # Effet de rage visuel
         if self.is_in_rage():
             # Contour rouge pulsant
             pulse = int(abs(pygame.time.get_ticks() * 0.01) % 4)
             pygame.draw.circle(screen, (255, 50, 50), pos_int, self.radius + 2 + pulse, 2)
+            
+            # Particules de rage
+            import math
+            for i in range(3):
+                angle = (pygame.time.get_ticks() * 0.02 + i * 120) % 360
+                spark_x = pos_int[0] + int(math.cos(math.radians(angle)) * (self.radius + 8))
+                spark_y = pos_int[1] + int(math.sin(math.radians(angle)) * (self.radius + 8))
+                pygame.draw.circle(screen, (255, 100, 50), (spark_x, spark_y), 2)
+        
+        # Indicateur de cooldown du cri de guerre
+        if self.last_war_cry < self.war_cry_cooldown:
+            # Barre de progression
+            progress = self.last_war_cry / self.war_cry_cooldown
+            bar_width = 20
+            bar_height = 3
+            bar_x = pos_int[0] - bar_width // 2
+            bar_y = pos_int[1] + self.radius + 8
+            
+            # Fond
+            pygame.draw.rect(screen, (100, 100, 100), (bar_x, bar_y, bar_width, bar_height))
+            
+            # Progression
+            fill_width = int(bar_width * progress)
+            if fill_width > 0:
+                pygame.draw.rect(screen, (200, 150, 0), (bar_x, bar_y, fill_width, bar_height))
+        else:
+            # Indicateur cri prêt
+            symbol_pos = (pos_int[0], pos_int[1] + self.radius + 10)
+            pygame.draw.circle(screen, (255, 200, 0), symbol_pos, 3)
+            pygame.draw.circle(screen, WHITE, symbol_pos, 3, 1)

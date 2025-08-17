@@ -7,37 +7,37 @@
   
   "base_units": {
     "DWARF_GUARDIAN": {
-      "max_hp": 180, "damage": 30, "attack_range": 35,
-      "attack_cooldown_max": 90, "dash_speed": 3, "radius": 18,
-      "movement_cooldown_max": 50, "line": 0,
-      "shield_hp": 60, "shield_regen_delay": 360, "shield_regen_rate": 1
+      "max_hp": 220, "damage": 40, "attack_range": 50,
+      "attack_cooldown_max": 85, "dash_speed": 3.5, "radius": 18,
+      "movement_cooldown_max": 45, "line": 0,
+      "shield_hp": 80, "shield_regen_delay": 320, "shield_regen_rate": 2
     },
     "DWARF_BALLISTA": {
-      "max_hp": 300, "damage": 80, "attack_range": 800,
-      "attack_cooldown_max": 150, "dash_speed": 0, "radius": 25,
+      "max_hp": 350, "damage": 90, "attack_range": 800,
+      "attack_cooldown_max": 140, "dash_speed": 0, "radius": 25,
       "movement_cooldown_max": 999, "line": 1,
       "is_immobile": true, "siege_weapon": true
     },
     "DWARF_CROSSBOWMAN": {
-      "max_hp": 120, "damage": 35, "attack_range": 110,
-      "attack_cooldown_max": 130, "dash_speed": 4, "radius": 14,
-      "movement_cooldown_max": 40, "line": 1,
+      "max_hp": 140, "damage": 40, "attack_range": 110,
+      "attack_cooldown_max": 120, "dash_speed": 4.5, "radius": 14,
+      "movement_cooldown_max": 35, "line": 1,
       "piercing_shot": true
     }
   },
   
   "unit_modifiers": {
     "WARRIOR": {
-      "max_hp": 1.6, "damage": 1.3, "dash_speed": 0.6,
-      "attack_cooldown_max": 1.8, "movement_cooldown_max": 1.5
+      "max_hp": 1.8, "damage": 1.5, "dash_speed": 0.7,
+      "attack_cooldown_max": 1.6, "movement_cooldown_max": 1.4
     },
     "ARCHER": {
-      "max_hp": 1.3, "damage": 1.4, "dash_speed": 0.7,
-      "attack_cooldown_max": 1.6, "movement_cooldown_max": 1.3
+      "max_hp": 1.5, "damage": 1.6, "dash_speed": 0.8,
+      "attack_cooldown_max": 1.4, "movement_cooldown_max": 1.2
     },
     "ASSASSIN": {
-      "max_hp": 1.1, "damage": 0.8, "dash_speed": 0.8,
-      "attack_cooldown_max": 1.4, "movement_cooldown_max": 1.2
+      "max_hp": 1.3, "damage": 0.9, "dash_speed": 0.9,
+      "attack_cooldown_max": 1.2, "movement_cooldown_max": 1.1
     },
     "DWARF_GUARDIAN": {
       "max_hp": 1.0, "damage": 1.0, "dash_speed": 1.0,
@@ -53,26 +53,26 @@
       "attack_cooldown_max": 1.0, "movement_cooldown_max": 1.0
     },
     "ORC_WARRIOR": {
-      "max_hp": 0.8, "damage": 0.7, "dash_speed": 1.5,
-      "attack_cooldown_max": 0.6, "movement_cooldown_max": 0.7
+      "max_hp": 0.9, "damage": 0.8, "dash_speed": 1.4,
+      "attack_cooldown_max": 0.7, "movement_cooldown_max": 0.8
     },
     "ORC_BERSERKER": {
-      "max_hp": 0.6, "damage": 0.8, "dash_speed": 1.8,
-      "attack_cooldown_max": 0.5, "movement_cooldown_max": 0.6
+      "max_hp": 0.7, "damage": 0.9, "dash_speed": 1.6,
+      "attack_cooldown_max": 0.6, "movement_cooldown_max": 0.7
     },
     "ORC_WARLORD": {
-      "max_hp": 0.7, "damage": 0.8, "dash_speed": 1.3,
-      "attack_cooldown_max": 0.7, "movement_cooldown_max": 0.8,
-      "shield_hp": 0.5, "shield_regen_delay": 1.5, "shield_regen_rate": 0.7
+      "max_hp": 0.8, "damage": 0.9, "dash_speed": 1.2,
+      "attack_cooldown_max": 0.8, "movement_cooldown_max": 0.9,
+      "shield_hp": 0.6, "shield_regen_delay": 1.4, "shield_regen_rate": 0.8
     },
     "ELF_RANGER": {
-      "max_hp": 0.5, "damage": 0.6, "dash_speed": 1.8,
-      "attack_cooldown_max": 0.4, "movement_cooldown_max": 0.5
+      "max_hp": 0.6, "damage": 0.7, "dash_speed": 1.6,
+      "attack_cooldown_max": 0.5, "movement_cooldown_max": 0.6
     },
     "ELF_HEALER": {
-      "max_hp": 0.7, "damage": 0.8, "dash_speed": 1.4,
-      "attack_cooldown_max": 0.8, "movement_cooldown_max": 0.9,
-      "heal_amount": 0.8, "heal_range": 0.9, "aura_range": 0.8, "aura_heal": 0.7
+      "max_hp": 0.8, "damage": 0.9, "dash_speed": 1.3,
+      "attack_cooldown_max": 0.9, "movement_cooldown_max": 1.0,
+      "heal_amount": 0.9, "heal_range": 1.0, "aura_range": 0.9, "aura_heal": 0.8
     },
     "WARLORD": {
       "max_hp": 1.4, "damage": 1.2, "dash_speed": 0.5,

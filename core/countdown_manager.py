@@ -156,7 +156,7 @@ class CountdownAnimation:
     
     def _draw_title(self, screen: pygame.Surface):
         """Dessine le titre 'COMBAT COMMENCE DANS'"""
-        title_text = "COMBAT COMMENCE DANS"
+        title_text = "FIGHT STARTS IN"
         
         # Texte avec ombre
         shadow = self.medium_font.render(title_text, True, self.shadow_color)
@@ -173,7 +173,7 @@ class CountdownAnimation:
         """Dessine le chiffre du décompte avec animations"""
         if self.current_number <= 0:
             # "COMBAT !" au lieu de 0
-            text = "COMBAT !"
+            text = "FIGHT !"
             color = (255, 100, 100)  # Rouge vif
         else:
             text = str(self.current_number)

@@ -4,13 +4,13 @@
     "window_height": 800,
     "arena_width": 500,
     "arena_height": 600,
-    "fps": 60,
+    "fps": 50,
     "game_speed_multiplier": 1,
     "battle_duration_target": 35
   },
   
   "balance_settings": {
-    "unit_speed_global": 0.35,
+    "unit_speed_global": 1.0,
     "attack_cooldown_global": 2,
     "movement_cooldown_global": 12,
     "damage_global": 0.8,
@@ -57,13 +57,13 @@
   },
   
   "kingdom_race_assignments": {
-    "LEFT": "ORC",
+    "LEFT": "NAIN",
     "RIGHT": "ELF"
   },
   
   "available_races": {
-    "ORC": "Clan des Orcs",
-    "ELF": "Conclave Elfique", 
-    "DWARF": "Royaume Nain"
+    "ORC": "Orcs Clans",
+    "ELF": "Elfs Brotherhood", 
+    "DWARF": "Dwarf Kingdom"
   }
 }

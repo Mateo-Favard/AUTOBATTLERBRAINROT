@@ -34,8 +34,7 @@ class WeaponConfig:
                  offset_x: int = 1,
                  offset_y: int = 0,
                  rotation_enabled: bool = False,
-                 alpha_on_death: bool = True,
-                 attack_animation: bool = True):
+                 alpha_on_death: bool = True):
         """
         Initialise la configuration d'une arme
         
@@ -47,7 +46,6 @@ class WeaponConfig:
             offset_y: Décalage vertical en pixels  
             rotation_enabled: Si l'arme doit suivre la direction de l'unité
             alpha_on_death: Si l'arme doit devenir transparente avec l'unité
-            attack_animation: Si l'arme doit s'animer lors des attaques (mêlée uniquement)
         """
         self.position = position
         self.display_mode = display_mode
@@ -56,7 +54,6 @@ class WeaponConfig:
         self.offset_y = offset_y
         self.rotation_enabled = rotation_enabled
         self.alpha_on_death = alpha_on_death
-        self.attack_animation = attack_animation
 
 class WeaponSystem:
     """
@@ -68,28 +65,25 @@ class WeaponSystem:
         # Cache des images d'armes chargées
         self._weapon_cache: Dict[str, pygame.Surface] = {}
         
-        # Cache des animations d'attaque par unité
-        self._attack_animations: Dict[int, dict] = {}
-        
         # Configurations par défaut pour chaque type d'unité
         self._default_configs = {
-            # Unités de mêlée - armes toujours visibles (collées au cercle) SANS rotation mais AVEC animation d'attaque
-            "OrcWarrior": WeaponConfig(WeaponPosition.RIGHT, WeaponDisplayMode.ALWAYS, 1.4, 0, 0, False, True, True),
-            "OrcBerserker": WeaponConfig(WeaponPosition.RIGHT, WeaponDisplayMode.ALWAYS, 1.6, 0, -2, False, True, True),
-            "OrcWarlordRacial": WeaponConfig(WeaponPosition.RIGHT, WeaponDisplayMode.ALWAYS, 1.8, 0, 0, False, True, True),
-            "DwarfGuardian": WeaponConfig(WeaponPosition.RIGHT, WeaponDisplayMode.ALWAYS, 1.3, 0, 0, False, True, True),
+            # Unités de mêlée - armes toujours visibles
+            "OrcWarrior": WeaponConfig(WeaponPosition.RIGHT, WeaponDisplayMode.ALWAYS, 1.4, 8, 0),
+            "OrcBerserker": WeaponConfig(WeaponPosition.RIGHT, WeaponDisplayMode.ALWAYS, 1.6, 10, -2),
+            "OrcWarlordRacial": WeaponConfig(WeaponPosition.RIGHT, WeaponDisplayMode.ALWAYS, 1.8, 12, 0),
+            "DwarfGuardian": WeaponConfig(WeaponPosition.RIGHT, WeaponDisplayMode.ALWAYS, 1.3, 6, 0),
             
-            # Unités à distance - armes plus grandes et visibles (collées au cercle) AVEC rotation vers l'ennemi mais SANS animation d'attaque
-            "DwarfCrossbowman": WeaponConfig(WeaponPosition.RIGHT, WeaponDisplayMode.ALWAYS, 1.7, 0, -3, True, True, False),
-            "DwarfBallista": WeaponConfig(WeaponPosition.RIGHT, WeaponDisplayMode.ALWAYS, 2.0, 0, -5, True, True, False),
-            "ElfRanger": WeaponConfig(WeaponPosition.RIGHT, WeaponDisplayMode.ALWAYS, 1.8, 0, -2, True, True, False),
+            # Unités à distance - armes plus grandes et visibles
+            "DwarfCrossbowman": WeaponConfig(WeaponPosition.RIGHT, WeaponDisplayMode.ALWAYS, 1.7, 10, -3),
+            "DwarfBallista": WeaponConfig(WeaponPosition.RIGHT, WeaponDisplayMode.ALWAYS, 2.0, 15, -5),
+            "ElfRanger": WeaponConfig(WeaponPosition.RIGHT, WeaponDisplayMode.ALWAYS, 1.8, 8, -2),
             
-            # Unités de support - armes plus discrètes (collées au cercle) SANS rotation mais AVEC animation d'attaque
-            "ElfHealerRacial": WeaponConfig(WeaponPosition.RIGHT, WeaponDisplayMode.COMBAT_ONLY, 1.2, 0, 0, False, True, True),
+            # Unités de support - armes plus discrètes
+            "ElfHealerRacial": WeaponConfig(WeaponPosition.RIGHT, WeaponDisplayMode.COMBAT_ONLY, 1.2, 5, 0),
             
-            # Unités génériques (collées au cercle) SANS rotation mais AVEC animation d'attaque
-            "Warrior": WeaponConfig(WeaponPosition.RIGHT, WeaponDisplayMode.ALWAYS, 1.5, 0, 0, False, True, True),
-            "Archer": WeaponConfig(WeaponPosition.RIGHT, WeaponDisplayMode.ALWAYS, 1.6, 0, -2, True, True, False),
+            # Unités génériques
+            "Warrior": WeaponConfig(WeaponPosition.RIGHT, WeaponDisplayMode.ALWAYS, 1.5, 5, 0),
+            "Archer": WeaponConfig(WeaponPosition.RIGHT, WeaponDisplayMode.ALWAYS, 1.6, 8, -2),
         }
         
         # Configuration personnalisée par instance (pour override)
@@ -262,38 +256,10 @@ class WeaponSystem:
                 result_surface = temp_surface
         
         # Rotation selon la direction de l'unité (optionnel)
-        if config.rotation_enabled:
+        if config.rotation_enabled and hasattr(unit, 'facing'):
             import math
-            
-            # Priorité à la direction vers la cible si elle existe
-            if hasattr(unit, 'target') and unit.target is not None and unit.target.is_alive:
-                # Direction vers la cible
-                direction = unit.target.pos - unit.pos
-                if direction.length() > 0:
-                    angle = math.atan2(direction.y, direction.x) * 180 / math.pi
-                    result_surface = pygame.transform.rotate(result_surface, -angle)
-            # Sinon utiliser la direction de déplacement
-            elif hasattr(unit, 'facing') and unit.facing.length() > 0:
-                angle = math.atan2(unit.facing.y, unit.facing.x) * 180 / math.pi
-                result_surface = pygame.transform.rotate(result_surface, -angle)
-            # Sinon utiliser la vélocité
-            elif hasattr(unit, 'velocity') and unit.velocity.length() > 0.1:
-                angle = math.atan2(unit.velocity.y, unit.velocity.x) * 180 / math.pi
-                result_surface = pygame.transform.rotate(result_surface, -angle)
-        
-        # Animation d'attaque pour les unités de mêlée
-        if config.attack_animation and hasattr(unit, 'id'):
-            unit_id = id(unit)  # Utiliser l'ID de l'objet comme identifiant unique
-            if self.is_attack_animation_active(unit_id):
-                progress = self.get_attack_animation_progress(unit_id)
-                
-                # Animation de balayage : l'arme fait un arc vers l'avant puis revient
-                import math
-                # Angle de balayage (0 = position normale, 1 = balayage complet)
-                sweep_angle = math.sin(progress * math.pi) * 30  # 30 degrés max
-                
-                # Appliquer la rotation d'animation
-                result_surface = pygame.transform.rotate(result_surface, sweep_angle)
+            angle = math.atan2(unit.facing.y, unit.facing.x) * 180 / math.pi
+            result_surface = pygame.transform.rotate(result_surface, -angle)
         
         return result_surface
     
@@ -337,87 +303,9 @@ class WeaponSystem:
         # Afficher l'arme
         screen.blit(final_weapon, weapon_pos)
     
-    def trigger_attack_animation(self, unit, duration: int = 15):
-        """
-        Déclenche l'animation d'attaque pour une unité
-        À appeler dans perform_attack des unités de mêlée
-        
-        Args:
-            unit: Instance de l'unité
-            duration: Durée de l'animation en frames
-        """
-        unit_id = id(unit)
-        self.start_attack_animation(unit_id, duration)
-    
-    def update_weapon_animations(self):
-        """
-        Met à jour toutes les animations d'armes actives
-        À appeler dans la boucle principale du jeu
-        """
-        for unit_id in list(self._attack_animations.keys()):
-            self.update_attack_animation(unit_id)
-    
-    def start_attack_animation(self, unit_id: int, duration: int = 15):
-        """
-        Démarre l'animation d'attaque pour une unité
-        
-        Args:
-            unit_id: ID unique de l'unité
-            duration: Durée de l'animation en frames
-        """
-        self._attack_animations[unit_id] = {
-            'frame': 0,
-            'duration': duration,
-            'active': True
-        }
-    
-    def update_attack_animation(self, unit_id: int):
-        """
-        Met à jour l'animation d'attaque pour une unité
-        
-        Args:
-            unit_id: ID unique de l'unité
-        """
-        if unit_id in self._attack_animations:
-            anim = self._attack_animations[unit_id]
-            anim['frame'] += 1
-            if anim['frame'] >= anim['duration']:
-                anim['active'] = False
-    
-    def get_attack_animation_progress(self, unit_id: int) -> float:
-        """
-        Récupère le progrès de l'animation d'attaque (0.0 à 1.0)
-        
-        Args:
-            unit_id: ID unique de l'unité
-            
-        Returns:
-            Progrès de l'animation (0.0 = début, 1.0 = fin)
-        """
-        if unit_id in self._attack_animations:
-            anim = self._attack_animations[unit_id]
-            if anim['active']:
-                return anim['frame'] / anim['duration']
-        return 0.0
-    
-    def is_attack_animation_active(self, unit_id: int) -> bool:
-        """
-        Vérifie si une animation d'attaque est active
-        
-        Args:
-            unit_id: ID unique de l'unité
-            
-        Returns:
-            True si l'animation est active
-        """
-        if unit_id in self._attack_animations:
-            return self._attack_animations[unit_id]['active']
-        return False
-    
     def clear_cache(self):
         """Vide le cache des armes (utile pour le rechargement à chaud)"""
         self._weapon_cache.clear()
-        self._attack_animations.clear()
     
     def preload_all_weapons(self):
         """Précharge toutes les armes configurées (optimisation)"""

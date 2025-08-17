@@ -111,10 +111,6 @@ class DwarfGuardian(Unit):
             self.pos, target.pos, self.attack_range, self.kingdom, "dwarf_heavy"
         )
         
-        # Déclencher l'animation d'arme (lourde et puissante pour les nains)
-        from core.weapon_system import weapon_system
-        weapon_system.trigger_attack_animation(self, 18)
-        
         damage = self.damage
         
         # Bonus forteresse
@@ -183,7 +179,10 @@ class DwarfGuardian(Unit):
         """Éléments visuels du Guardian Nain (sans armes)"""
         from config.settings import WHITE, GRAY
         
-        # Bouclier nain (plus gros et plus visible)
+        # D'abord afficher l'arme (appel à la méthode parent)
+        super().draw_specific_elements(screen, pos_int)
+        
+        # Puis ajouter les effets visuels spécifiques
         if self.shield_hp > 0:
             shield_ratio = self.shield_hp / self.max_shield_hp
             

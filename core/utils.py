@@ -45,7 +45,7 @@ def get_default_stats() -> Dict[str, Any]:
     return {
         "kingdoms": {
             "LEFT": {
-                "name": "Royaume des Orcs",
+                "name": "Orcs Clan",
                 "color": [150, 255, 150],
                 "unit_modifiers": {
                     "WARRIOR": {"max_hp": 1.3, "damage": 1.1, "dash_speed": 0.8, "attack_cooldown_max": 1.1, "movement_cooldown_max": 1.2},
@@ -54,7 +54,7 @@ def get_default_stats() -> Dict[str, Any]:
                 }
             },
             "RIGHT": {
-                "name": "Empire Elfe",
+                "name": "Elf Brotherhood",
                 "color": [150, 150, 255],
                 "unit_modifiers": {
                     "WARRIOR": {"max_hp": 0.8, "damage": 0.9, "dash_speed": 1.3, "attack_cooldown_max": 0.8, "movement_cooldown_max": 0.7},

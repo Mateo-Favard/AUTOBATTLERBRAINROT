@@ -176,10 +176,6 @@ class ElfHealerRacial(Unit):
                 self.pos, target.pos, self.attack_range, self.kingdom, "elf_magic"
             )
             
-            # Déclencher l'animation d'arme (magique pour les healers elfes)
-            from core.weapon_system import weapon_system
-            weapon_system.trigger_attack_animation(self, 12)
-            
             damage = self.damage
             
             # Attaque magique elfique (précise)
@@ -236,8 +232,10 @@ class ElfHealerRacial(Unit):
         """Éléments visuels du healer elfique avec magie"""
         from config.settings import WHITE
         
+        # D'abord afficher l'arme (appel à la méthode parent)
+        super().draw_specific_elements(screen, pos_int)
         
-        # Aura de soin elfique étendue
+        # Puis ajouter les effets visuels spécifiques
         if self.is_alive:
             # Cercle d'aura plus grand et plus beau
             pulse = int(abs(pygame.time.get_ticks() * 0.003) % 15) - 7

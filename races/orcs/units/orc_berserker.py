@@ -119,10 +119,6 @@ class OrcBerserker(Unit):
             self.pos, target.pos, self.attack_range, self.kingdom, "berserker"
         )
         
-        # Déclencher l'animation d'arme (plus rapide pour les berserkers)
-        from core.weapon_system import weapon_system
-        weapon_system.trigger_attack_animation(self, 12)
-        
         damage = int(self.damage * self.rage_damage_bonus[self.rage_level])
         
         # Bonus backstab massif
@@ -206,7 +202,10 @@ class OrcBerserker(Unit):
         """Éléments visuels du berserker avec rage (sans armes)"""
         from config.settings import WHITE
         
-        # Effet de rage visuel
+        # D'abord afficher l'arme (appel à la méthode parent)
+        super().draw_specific_elements(screen, pos_int)
+        
+        # Puis ajouter les effets visuels spécifiques
         if self.rage_level > 0:
             rage_colors = [(255, 200, 0), (255, 150, 0), (255, 100, 0), (255, 0, 0)]
             rage_color = rage_colors[self.rage_level]

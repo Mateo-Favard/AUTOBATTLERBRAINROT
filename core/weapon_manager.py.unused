@@ -1,0 +1,135 @@
+# core/weapon_manager.py
+"""
+Gestionnaire d'armes simplifié - Version fonctionnelle
+Remplace et améliore le système d'armes existant dans unit_base.py
+"""
+
+import pygame
+import os
+from typing import Optional, Dict, Tuple
+
+class WeaponManager:
+    """
+    Gestionnaire simple et efficace des armes
+    Cache les images et gère l'affichage modulaire
+    """
+    
+    def __init__(self):
+        # Cache des armes chargées
+        self._weapon_cache: Dict[str, pygame.Surface] = {}
+        
+        # Configurations d'affichage par type d'unité
+        self._weapon_configs = {
+            # Unités de mêlée
+            "OrcWarrior": {"size_mult": 1.4, "offset_x": 8, "offset_y": 0},
+            "OrcBerserker": {"size_mult": 1.6, "offset_x": 10, "offset_y": -2},
+            "OrcWarlordRacial": {"size_mult": 1.8, "offset_x": 12, "offset_y": 0},
+            "DwarfGuardian": {"size_mult": 1.3, "offset_x": 6, "offset_y": 0},
+            
+            # Unités à distance
+            "DwarfCrossbowman": {"size_mult": 1.7, "offset_x": 10, "offset_y": -3},
+            "DwarfBallista": {"size_mult": 2.0, "offset_x": 15, "offset_y": -5},
+            "ElfRanger": {"size_mult": 1.8, "offset_x": 8, "offset_y": -2},
+            
+            # Unités de support
+            "ElfHealerRacial": {"size_mult": 1.2, "offset_x": 5, "offset_y": 0},
+            
+            # Unités génériques
+            "Warrior": {"size_mult": 1.5, "offset_x": 5, "offset_y": 0},
+            "Archer": {"size_mult": 1.6, "offset_x": 8, "offset_y": -2},
+        }
+    
+    def load_weapon(self, unit_class_name: str) -> Optional[pygame.Surface]:
+        """
+        Charge l'arme pour une classe d'unité
+        Utilise le cache pour éviter les rechargements
+        """
+        # Vérifier le cache
+        if unit_class_name in self._weapon_cache:
+            return self._weapon_cache[unit_class_name]
+        
+        # Construire le chemin
+        weapon_folder = unit_class_name.upper()
+        weapon_path = os.path.join("weapon", weapon_folder, "weapon.png")
+        
+        try:
+            if os.path.exists(weapon_path):
+                weapon_image = pygame.image.load(weapon_path).convert_alpha()
+                self._weapon_cache[unit_class_name] = weapon_image
+                return weapon_image
+            else:
+                print(f"[WeaponManager] Arme non trouvée: {weapon_path}")
+                self._weapon_cache[unit_class_name] = None
+                return None
+        except Exception as e:
+            print(f"[WeaponManager] Erreur chargement arme {unit_class_name}: {e}")
+            self._weapon_cache[unit_class_name] = None
+            return None
+    
+    def get_weapon_config(self, unit_class_name: str) -> Dict:
+        """Récupère la configuration d'affichage pour une unité"""
+        return self._weapon_configs.get(unit_class_name, {
+            "size_mult": 1.5, 
+            "offset_x": 5, 
+            "offset_y": 0
+        })
+    
+    def draw_weapon(self, screen: pygame.Surface, unit):
+        """
+        Dessine l'arme d'une unité
+        Cette méthode remplace complètement l'ancien système
+        """
+        # Charger l'arme si pas encore fait
+        if not hasattr(unit, '_weapon_loaded'):
+            unit.weapon_image = self.load_weapon(unit.__class__.__name__)
+            unit._weapon_loaded = True
+        
+        if unit.weapon_image is None:
+            return
+        
+        # Configuration d'affichage
+        config = self.get_weapon_config(unit.__class__.__name__)
+        
+        # Redimensionner l'arme
+        weapon_size = int(unit.radius * config["size_mult"])
+        scaled_weapon = pygame.transform.scale(unit.weapon_image, (weapon_size, weapon_size))
+        
+        # Calculer la position
+        weapon_x = int(unit.pos.x + unit.radius + config["offset_x"])
+        weapon_y = int(unit.pos.y - weapon_size // 2 + config["offset_y"])
+        
+        # Gestion de la transparence pour les unités mortes
+        if not unit.is_alive and hasattr(unit, 'fade_alpha') and unit.fade_alpha < 255:
+            # Créer une surface avec alpha
+            temp_surface = pygame.Surface(scaled_weapon.get_size(), pygame.SRCALPHA)
+            temp_surface.blit(scaled_weapon, (0, 0))
+            
+            # Appliquer la transparence
+            alpha_surface = pygame.Surface(scaled_weapon.get_size(), pygame.SRCALPHA)
+            alpha_surface.fill((255, 255, 255, max(0, min(255, unit.fade_alpha))))
+            temp_surface.blit(alpha_surface, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
+            
+            screen.blit(temp_surface, (weapon_x, weapon_y))
+        else:
+            screen.blit(scaled_weapon, (weapon_x, weapon_y))
+    
+    def clear_cache(self):
+        """Vide le cache - utile pour le développement"""
+        self._weapon_cache.clear()
+    
+    def set_custom_config(self, unit_class_name: str, size_mult: float = None, 
+                         offset_x: int = None, offset_y: int = None):
+        """Permet de personnaliser la configuration d'une unité"""
+        if unit_class_name not in self._weapon_configs:
+            self._weapon_configs[unit_class_name] = {"size_mult": 1.5, "offset_x": 5, "offset_y": 0}
+        
+        config = self._weapon_configs[unit_class_name]
+        if size_mult is not None:
+            config["size_mult"] = size_mult
+        if offset_x is not None:
+            config["offset_x"] = offset_x
+        if offset_y is not None:
+            config["offset_y"] = offset_y
+
+# Instance globale
+weapon_manager = WeaponManager()

@@ -44,10 +44,6 @@ class Warrior(Unit):
             self.pos, target.pos, self.attack_range, self.kingdom, "melee"
         )
         
-        # Déclencher l'animation d'arme (standard pour les guerriers génériques)
-        from core.weapon_system import weapon_system
-        weapon_system.trigger_attack_animation(self, 15)
-        
         damage = self.damage
         if random.random() < 0.15:  # 15% critique
             damage = int(damage * 1.5)
@@ -56,8 +52,9 @@ class Warrior(Unit):
         self.attack_cooldown = self.attack_cooldown_max
     
     def draw_specific_elements(self, screen, pos_int):
-        """Éléments visuels du guerrier (sans armes)"""
-        pass  # Pas d'armes dessinées
+        """Éléments visuels du guerrier (avec armes)"""
+        # D'abord afficher l'arme (appel à la méthode parent)
+        super().draw_specific_elements(screen, pos_int)
 
 
 @register_unit(UnitType.ARCHER)
@@ -117,8 +114,9 @@ class Archer(Unit):
         self.attack_cooldown = self.attack_cooldown_max
     
     def draw_specific_elements(self, screen, pos_int):
-        """Éléments visuels de l'archer (sans armes)"""
-        pass  # Pas d'armes dessinées
+        """Éléments visuels de l'archer (avec armes)"""
+        # D'abord afficher l'arme (appel à la méthode parent)
+        super().draw_specific_elements(screen, pos_int)
 
 
 @register_unit(UnitType.ASSASSIN)
@@ -171,10 +169,6 @@ class Assassin(Unit):
             self.pos, target.pos, self.attack_range, self.kingdom, "assassin"
         )
         
-        # Déclencher l'animation d'arme (rapide pour les assassins)
-        from core.weapon_system import weapon_system
-        weapon_system.trigger_attack_animation(self, 10)
-        
         damage = self.damage
         
         # Bonus backstab
@@ -190,7 +184,11 @@ class Assassin(Unit):
         self.attack_cooldown = self.attack_cooldown_max
     
     def draw_specific_elements(self, screen, pos_int):
-        """Éléments visuels de l'assassin (sans armes)"""
+        """Éléments visuels de l'assassin (avec armes)"""
+        # D'abord afficher l'arme (appel à la méthode parent)
+        super().draw_specific_elements(screen, pos_int)
+        
+        # Puis ajouter les effets visuels spécifiques
         # Effet furtif
         if self.velocity.length() > 5:
             stealth_color = (100, 100, 150, 50)

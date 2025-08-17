@@ -19,10 +19,10 @@ class OrcRace(RaceBase):
         super().__init__(race_type)
     
     def get_race_name(self) -> str:
-        return self.config.get("race_info", {}).get("name", "Clan des Orcs")
+        return self.config.get("race_info", {}).get("name", "Orc clans")
     
     def get_race_description(self) -> str:
-        return self.config.get("race_info", {}).get("description", "Guerriers brutaux")
+        return self.config.get("race_info", {}).get("description", "Brutal Warriors")
     
     def get_race_color(self) -> Tuple[int, int, int]:
         color = self.config.get("race_info", {}).get("color", [120, 200, 120])

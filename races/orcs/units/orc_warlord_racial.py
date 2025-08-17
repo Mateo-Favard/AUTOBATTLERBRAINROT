@@ -86,10 +86,6 @@ class OrcWarlordRacial(Unit):
             self.pos, target.pos, self.attack_range, self.kingdom, "orc_warlord"
         )
         
-        # Déclencher l'animation d'arme (lente et puissante pour les warlords)
-        from core.weapon_system import weapon_system
-        weapon_system.trigger_attack_animation(self, 25)
-        
         damage = self.damage
         
         # Bonus raciaux contre Elfes
@@ -151,6 +147,10 @@ class OrcWarlordRacial(Unit):
         if self.hp <= 0:
             self.hp = 0
             self.is_alive = False
+        from core.sound import SoundManager
+        now = pygame.time.get_ticks()
+        SoundManager.play_hit()
+        self._last_hit_snd = now
     
     def update(self, all_units: List[Unit], arena_bounds, projectiles: List):
         """Override pour la régénération du bouclier améliorée"""
@@ -178,7 +178,10 @@ class OrcWarlordRacial(Unit):
         """Éléments visuels du Warlord Orc racial"""
         from config.settings import WHITE, GRAY
         
-        # Bouclier racial amélioré
+        # D'abord afficher l'arme (appel à la méthode parent)
+        super().draw_specific_elements(screen, pos_int)
+        
+        # Puis ajouter les effets visuels spécifiques
         if self.shield_hp > 0:
             shield_ratio = self.shield_hp / self.max_shield_hp
             
