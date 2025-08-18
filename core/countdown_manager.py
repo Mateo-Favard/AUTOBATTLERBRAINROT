@@ -2,7 +2,7 @@ import pygame
 import math
 from typing import Optional, Tuple
 from core.enums import Kingdom
-from core.utils import load_stats
+from core.race_manager import RaceManager
 
 class CountdownAnimation:
     """Animation du décompte cinématique"""
@@ -12,12 +12,12 @@ class CountdownAnimation:
         self.screen_height = screen_height
         
         # État du décompte
-        self.total_duration = 180  # 3 secondes à 60 FPS
+        self.total_duration = 105  # 3 secondes à 60 FPS
         self.current_frame = 0
         self.is_active = True
         
         # Phases du décompte
-        self.phase_duration = 60  # 1 seconde par chiffre
+        self.phase_duration = 28  # 1 seconde par chiffre
         self.current_number = 3
         self.number_age = 0
         
@@ -34,9 +34,6 @@ class CountdownAnimation:
         # Animation des particules
         self.particles = []
         self._init_particles()
-        
-        # Données des royaumes pour l'affichage
-        self.kingdoms_data = load_stats()["kingdoms"]
     
     def _init_particles(self):
         """Initialise les particules de fond"""
@@ -220,13 +217,31 @@ class CountdownAnimation:
         screen.blit(main_text, main_rect)
     
     def _draw_kingdom_info(self, screen: pygame.Surface):
-        """Dessine les informations des royaumes"""
-        left_data = self.kingdoms_data["LEFT"]
-        right_data = self.kingdoms_data["RIGHT"]
+        """Dessine les informations des royaumes avec leurs races"""
+        # Obtenir les races actuelles des royaumes
+        left_race = RaceManager.get_kingdom_race(Kingdom.LEFT)
+        right_race = RaceManager.get_kingdom_race(Kingdom.RIGHT)
         
-        # Textes des royaumes
-        left_text = self.small_font.render(left_data["name"], True, tuple(left_data["color"]))
-        right_text = self.small_font.render(right_data["name"], True, tuple(right_data["color"]))
+        # Obtenir les infos des races
+        if left_race:
+            left_info = RaceManager.get_race_info(left_race)
+            left_name = left_info.get("name", "Royaume Gauche") if left_info else "Royaume Gauche"
+            left_color = tuple(left_info.get("color", [255, 255, 255])) if left_info else (255, 255, 255)
+        else:
+            left_name = "Royaume Gauche"
+            left_color = (255, 255, 255)
+        
+        if right_race:
+            right_info = RaceManager.get_race_info(right_race)
+            right_name = right_info.get("name", "Royaume Droit") if right_info else "Royaume Droit"
+            right_color = tuple(right_info.get("color", [255, 255, 255])) if right_info else (255, 255, 255)
+        else:
+            right_name = "Royaume Droit"
+            right_color = (255, 255, 255)
+        
+        # Textes des royaumes avec les bonnes couleurs
+        left_text = self.small_font.render(left_name, True, left_color)
+        right_text = self.small_font.render(right_name, True, right_color)
         
         vs_text = self.medium_font.render("VS", True, (255, 255, 255))
         

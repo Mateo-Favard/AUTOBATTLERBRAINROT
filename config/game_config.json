@@ -19,19 +19,19 @@
   
   "generic_units": {
     "WARRIOR": {
-      "max_hp": 100, "damage": 25, "attack_range": 40,
-      "attack_cooldown_max": 90, "dash_speed": 6, "radius": 15,
+      "max_hp": 110, "damage": 35, "attack_range": 60,
+      "attack_cooldown_max": 60, "dash_speed": 7, "radius": 15,
       "movement_cooldown_max": 30, "line": 0
     },
     "ARCHER": {
       "max_hp": 70, "damage": 20, "attack_range": 300,
-      "attack_cooldown_max": 120, "dash_speed": 5, "radius": 12,
+      "attack_cooldown_max": 70, "dash_speed": 6, "radius": 12,
       "movement_cooldown_max": 25, "line": 1,
-      "strafe_timeout": 180, "strafe_cooldown": 30
+      "strafe_timeout": 65, "strafe_cooldown": 30
     },
     "ASSASSIN": {
-      "max_hp": 55, "damage": 30, "attack_range": 34,
-      "attack_cooldown_max": 75, "dash_speed": 7, "radius": 12,
+      "max_hp": 55, "damage": 55, "attack_range": 60,
+      "attack_cooldown_max": 55, "dash_speed": 7, "radius": 12,
       "movement_cooldown_max": 20, "line": 2
     },
     "WARLORD": {
@@ -64,6 +64,7 @@
   "available_races": {
     "ORC": "Orcs Clans",
     "ELF": "Elfs Brotherhood", 
-    "DWARF": "Dwarf Kingdom"
+    "DWARF": "Dwarf Kingdom",
+    "HUMAN": "Human Empire"
   }
 }

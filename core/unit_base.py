@@ -33,18 +33,23 @@ class Unit(ABC):
         self.velocity = Vector2()
         self.facing = Vector2(1, 0)
         
-        # Charger les stats avec modificateurs du royaume
-        unit_stats = get_unit_stats(unit_type.value, kingdom.value)
-        kingdom_data = load_stats()["kingdoms"][kingdom.value]
+        # Obtenir la race du royaume pour les stats et la couleur
+        from core.race_manager import RaceManager
+        race_type = RaceManager.get_kingdom_race(kingdom)
         
-        # Stats de base avec modificateurs
-        self.max_hp = unit_stats["max_hp"]
-        self.damage = unit_stats["damage"]
-        self.attack_range = unit_stats["attack_range"]
-        self.attack_cooldown_max = unit_stats["attack_cooldown_max"]
-        self.dash_speed = unit_stats["dash_speed"]
-        self.radius = unit_stats["radius"]
-        self.movement_cooldown_max = unit_stats["movement_cooldown_max"]
+        # Charger les stats selon le nouveau système modulaire
+        from core.config_manager import get_unit_stats_modular
+        unit_stats = get_unit_stats_modular(unit_type.value, race_type)
+        
+        # Stats de base avec modificateurs raciaux déjà appliqués
+        self.max_hp = int(unit_stats.get("max_hp", 100))
+        self.damage = int(unit_stats.get("damage", 10))
+        self.attack_range = unit_stats.get("attack_range", 50)
+        self.attack_cooldown_max = int(unit_stats.get("attack_cooldown_max", 30))
+        self.dash_speed = unit_stats.get("dash_speed", 5)
+        self.radius = unit_stats.get("radius", 12)
+        self.movement_cooldown_max = int(unit_stats.get("movement_cooldown_max", 20))
+        self.temp_shield = int(unit_stats.get("temp_shield", 0))
         
         # État
         self.hp = self.max_hp
@@ -54,11 +59,27 @@ class Unit(ABC):
         self.fade_alpha = 255
         self.is_alive = True
         self.target: Optional["Unit"] = None
-        self.color = tuple(kingdom_data["color"])
+        self.shield_anim_timer = 0
+        
+        # Obtenir la couleur de la race au lieu du royaume
+        if race_type:
+            race_info = RaceManager.get_race_info(race_type)
+            if race_info:
+                race_color = race_info.get("color", [255, 255, 255])
+                self.color = tuple(race_color) if isinstance(race_color, list) else race_color
+            else:
+                self.color = (200, 200, 200)  # Couleur par défaut
+        else:
+            # Couleur par défaut si pas de race
+            self.color = (200, 200, 200)
         
         # Charger l'arme de l'unité - VERSION AMÉLIORÉE
         self.weapon_image = self.load_weapon_image()
     
+    def apply_shield_visual(self, duration=30):
+        """Déclenche l’animation visuelle de bouclier (durée en frames)."""
+        self.shield_anim_timer = duration
+
     def load_weapon_image(self) -> Optional[pygame.Surface]:
         """Charge l'image de l'arme pour cette unité - VERSION AMÉLIORÉE"""
         try:
@@ -115,6 +136,14 @@ class Unit(ABC):
         if self.hp <= 0:
             self.hp = 0
             self.is_alive = False
+        
+        shield = getattr(self, "temp_shield", 0)
+        if shield > 0 and damage > 0:
+            absorbed = min(damage, shield)
+            # consommer le bouclier
+            self.temp_shield = shield - absorbed
+            damage -= absorbed
+            # (optionnel) petit feedback: clignotement / son, etc.
 
          # Anti-spam: max 1 son / 80 ms par unité
         now = pygame.time.get_ticks()
@@ -251,6 +280,34 @@ class Unit(ABC):
         if self.hit_flash > 0 and (self.hit_flash % 4) < 2:
             color = (255, 255, 255)
         
+        # Si un bouclier est actif, dessiner une petite barre bleue au-dessus
+        max_shield = getattr(self, "max_temp_shield", 0)
+        cur_shield = getattr(self, "temp_shield", 0)
+        if max_shield and cur_shield > 0:
+            bar_w = 30
+            bar_h = 3
+            x = int(self.pos.x) - bar_w // 2
+            y = int(self.pos.y) - self.radius - 10  # juste au-dessus de la barre de vie
+            # fond
+            pygame.draw.rect(screen, (30, 30, 60), (x, y, bar_w, bar_h))
+            # valeur
+            fill_w = int(bar_w * (cur_shield / max_shield))
+            if fill_w > 0:
+                pygame.draw.rect(screen, (80, 160, 255), (x, y, fill_w, bar_h))
+        
+        if self.shield_anim_timer > 0:
+            # Rayon légèrement plus grand que le cercle de l’unité
+            radius = self.radius + 8
+            alpha = int(150 * (self.shield_anim_timer / 30))  # effet fade-out
+            color = (80, 160, 255, alpha)  # bleu clair semi-transparent
+
+            # Surface pour alpha
+            surf = pygame.Surface((radius*2, radius*2), pygame.SRCALPHA)
+            pygame.draw.circle(surf, color, (radius, radius), radius, width=3)
+            screen.blit(surf, (int(self.pos.x - radius), int(self.pos.y - radius)))
+
+            self.shield_anim_timer -= 1
+            
         # Corps de l'unité
         if not self.is_alive:
             # Surface avec alpha pour les morts

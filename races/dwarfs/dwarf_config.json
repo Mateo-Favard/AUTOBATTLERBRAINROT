@@ -1,26 +1,26 @@
 {
   "race_info": {
-    "name": "Royaume Nain",
+    "name": "Dwarf Kingdom",
     "color": [180, 140, 100],
     "description": "Maîtres forgerons des montagnes, spécialistes de la défense et de l'artillerie lourde"
   },
   
   "base_units": {
     "DWARF_GUARDIAN": {
-      "max_hp": 220, "damage": 40, "attack_range": 50,
-      "attack_cooldown_max": 85, "dash_speed": 3.5, "radius": 18,
+      "max_hp": 220, "damage": 50, "attack_range": 65,
+      "attack_cooldown_max": 45, "dash_speed": 5, "radius": 18,
       "movement_cooldown_max": 45, "line": 0,
       "shield_hp": 80, "shield_regen_delay": 320, "shield_regen_rate": 2
     },
     "DWARF_BALLISTA": {
-      "max_hp": 350, "damage": 90, "attack_range": 800,
-      "attack_cooldown_max": 140, "dash_speed": 0, "radius": 25,
+      "max_hp": 350, "damage": 130, "attack_range": 800,
+      "attack_cooldown_max": 80, "dash_speed": 0, "radius": 25,
       "movement_cooldown_max": 999, "line": 1,
       "is_immobile": true, "siege_weapon": true
     },
     "DWARF_CROSSBOWMAN": {
-      "max_hp": 140, "damage": 40, "attack_range": 110,
-      "attack_cooldown_max": 120, "dash_speed": 4.5, "radius": 14,
+      "max_hp": 180, "damage": 70, "attack_range": 400,
+      "attack_cooldown_max": 45, "dash_speed": 6, "radius": 14,
       "movement_cooldown_max": 35, "line": 1,
       "piercing_shot": true
     }
@@ -28,8 +28,8 @@
   
   "unit_modifiers": {
     "WARRIOR": {
-      "max_hp": 1.8, "damage": 1.5, "dash_speed": 0.7,
-      "attack_cooldown_max": 1.6, "movement_cooldown_max": 1.4
+      "max_hp": 1.6, "damage": 1.5, "dash_speed": 0.7,
+      "attack_cooldown_max": 0.9, "movement_cooldown_max": 0.7
     },
     "ARCHER": {
       "max_hp": 1.5, "damage": 1.6, "dash_speed": 0.8,
@@ -89,9 +89,9 @@
   "army_compositions": {
     "aggressive": {
       "DWARF_GUARDIAN": 2,
-      "DWARF_BALLISTA": 2,
+      "DWARF_BALLISTA": 1,
       "DWARF_CROSSBOWMAN": 2,
-      "WARRIOR": 2
+      "WARRIOR": 1
     },
     "defensive": {
       "DWARF_GUARDIAN": 3,

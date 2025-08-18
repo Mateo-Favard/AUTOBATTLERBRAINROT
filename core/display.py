@@ -133,12 +133,17 @@ class Display:
     
     def _draw_victory_message(self, winner: Kingdom):
         """Dessine le message de victoire"""
-        # winner.value doit matcher "LEFT"/"RIGHT" si ton Enum est ainsi;
-        # sinon adapte en conséquence :
-        key = "LEFT" if winner == Kingdom.LEFT else "RIGHT"
-        winner_name = self.kingdom_data[key]["name"]
+        # Obtenir le nom de la race gagnante
+        from core.race_manager import RaceManager
+        race_type = RaceManager.get_kingdom_race(winner)
+        
+        if race_type:
+            race_info = RaceManager.get_race_info(race_type)
+            winner_name = race_info.get("name", "Inconnu") if race_info else "Inconnu"
+        else:
+            winner_name = "Royaume Sans Race"
 
-        victory_text = self.title_font.render(f"The victorious are : {winner_name} !", True, WHITE)
+        victory_text = self.title_font.render(f"Winner is {winner_name} !", True, WHITE)
         text_rect = victory_text.get_rect(center=(self.screen.get_width() // 2, self.screen.get_height() // 2))
         
         # Fond semi-transparent
@@ -148,6 +153,10 @@ class Display:
         self.screen.blit(overlay, (text_rect.x - 20, text_rect.y - 10))
         
         self.screen.blit(victory_text, text_rect)
+    
+    def draw_winner_message(self, winner: Kingdom):
+        """Alias pour _draw_victory_message pour compatibilité"""
+        self._draw_victory_message(winner)
 
     def _draw_instructions(self):
         """Dessine les instructions (tu peux compléter)."""

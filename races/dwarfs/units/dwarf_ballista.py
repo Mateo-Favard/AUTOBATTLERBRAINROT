@@ -179,7 +179,7 @@ class DwarfBallista(Unit):
                                (bar_x, bar_y, int(bar_width * reload_ratio), bar_height))
         else:
             # Indicateur "PRÊT"
-            ready_text = pygame.font.Font(None, 16).render("PRÊT", True, (50, 200, 50))
+            ready_text = pygame.font.Font(None, 16).render("READY", True, (50, 200, 50))
             text_x = pos_int[0] - ready_text.get_width() // 2
             text_y = pos_int[1] + self.radius + 25
             screen.blit(ready_text, (text_x, text_y))

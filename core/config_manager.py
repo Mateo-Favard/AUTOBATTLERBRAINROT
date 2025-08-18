@@ -48,7 +48,8 @@ class ConfigManager:
         race_configs = {
             RaceType.ORC: "races/orcs/orc_config.json",
             RaceType.ELF: "races/elves/elf_config.json",
-            RaceType.DWARF: "races/dwarfs/dwarf_config.json"
+            RaceType.DWARF: "races/dwarfs/dwarf_config.json",
+            RaceType.HUMAN: "races/humans/human_config.json"
         }
         
         for race_type, config_path in race_configs.items():
@@ -76,6 +77,9 @@ class ConfigManager:
     @classmethod
     def get_race_unit_stats(cls, race_type: RaceType, unit_type: str) -> Dict:
         """Retourne les stats de base d'une unité pour une race"""
+        # Charger les configs si pas déjà fait
+        cls.load_all_configs()
+        
         race_config = cls.get_race_config(race_type)
         
         # Chercher d'abord dans les unités spécifiques de la race
@@ -88,9 +92,17 @@ class ConfigManager:
         if unit_type in generic_units:
             return generic_units[unit_type].copy()
         
-        # Pas trouvé
-        print(f"⚠️ Stats pour {unit_type} non trouvées dans {race_type.value}")
-        return {}
+        # Si toujours pas trouvé, fournir des stats par défaut
+        print(f"⚠️ Stats pour {unit_type} non trouvées - utilisation des valeurs par défaut")
+        return {
+            "max_hp": 100,
+            "damage": 20,
+            "attack_range": 50,
+            "attack_cooldown_max": 30,
+            "dash_speed": 5,
+            "radius": 12,
+            "movement_cooldown_max": 20
+        }
     
     @classmethod
     def get_race_modifiers(cls, race_type: RaceType, unit_type: str) -> Dict:
@@ -168,16 +180,25 @@ class ConfigManager:
         print("=" * 50)
 
 
-def get_unit_stats_modular(unit_type: str, race_type: RaceType) -> Dict:
+def get_unit_stats_modular(unit_type: str, race_type: Optional[RaceType]) -> Dict:
     """
     Version modulaire de get_unit_stats
     Remplace l'ancienne fonction qui utilisait stats.json centralisé
     """
+    # Si pas de race, utiliser les stats génériques
+    if not race_type:
+        ConfigManager.load_all_configs()
+        generic_units = ConfigManager._game_config.get("generic_units", {})
+        if unit_type in generic_units:
+            return generic_units[unit_type].copy()
+        return {
+            "max_hp": 100, "damage": 20, "attack_range": 50,
+            "attack_cooldown_max": 30, "dash_speed": 5, "radius": 12,
+            "movement_cooldown_max": 20
+        }
+    
     # Obtenir stats de base
     base_stats = ConfigManager.get_race_unit_stats(race_type, unit_type)
-    if not base_stats:
-        print(f"❌ Stats de base manquantes pour {unit_type} ({race_type.value})")
-        return {}
     
     # Appliquer modificateurs raciaux
     modifiers = ConfigManager.get_race_modifiers(race_type, unit_type)

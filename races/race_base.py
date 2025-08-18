@@ -66,15 +66,27 @@ class RaceBase(ABC):
         """Retourne la formation correspondant à une stance"""
         return self.default_formations.get(stance, self.available_formations[0])
     
-    def get_composition_for_stance(self, stance: RacialFormationType) -> Dict[str, int]:
-        """Retourne la composition d'armée pour une stance"""
-        composition_map = {
-            RacialFormationType.AGGRESSIVE: "aggressive",
-            RacialFormationType.DEFENSIVE: "defensive", 
-            RacialFormationType.BALANCED: "balanced"
+    # races/race_base.py – remplace get_composition_for_stance
+    def get_composition_for_stance(self, stance) -> Dict[str, int]:
+        # accepte enum ou str, casse indifférente
+        key_map = {
+            "aggressive": "aggressive",
+            "defensive": "defensive",
+            "balanced": "balanced",
         }
-        composition_key = composition_map.get(stance, "balanced")
-        return self.army_compositions.get(composition_key, self.army_compositions["balanced"])
+        s = (stance.name if hasattr(stance, "name") else str(stance)).lower()
+        comp_key = key_map.get(s, "balanced")
+        comp = self.army_compositions or {}
+        if comp_key in comp:
+            return comp[comp_key]
+        # fallback insensible à la casse
+        lower_map = { (k.lower() if isinstance(k, str) else k): v for k, v in comp.items() }
+        if comp_key in lower_map:
+            return lower_map[comp_key]
+        # derniers recours
+        if "balanced" in comp: return comp["balanced"]
+        return next(iter(comp.values()), {})
+
     
     def apply_racial_modifiers(self, base_stats: Dict[str, float], unit_type: UnitType) -> Dict[str, float]:
         """Applique les modificateurs raciaux aux stats de base"""

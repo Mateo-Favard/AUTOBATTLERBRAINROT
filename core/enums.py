@@ -32,6 +32,9 @@ class UnitType(Enum):
     DWARF_BALLISTA = "DWARF_BALLISTA"      # Baliste immobile
     DWARF_CROSSBOWMAN = "DWARF_CROSSBOWMAN" # Arbalétrier
     
+    # Unités spécifiques Humains
+    HUMAN_PALADIN = "HUMAN_PALADIN"         # Paladin avec aura de bouclier
+    
     # Legacy (pour compatibilité)
     WARLORD = "WARLORD"
     HEALER = "HEALER"
@@ -65,6 +68,11 @@ class FormationType(Enum):
     DWARF_FORTRESS = "DWARF_FORTRESS"   # Forteresse défensive
     DWARF_PHALANX = "DWARF_PHALANX"     # Phalange blindée
     DWARF_BASTION = "DWARF_BASTION"     # Bastion équilibré
+    
+    # Formations spécifiques Humains
+    HUMAN_PHALANX = "HUMAN_PHALANX"     # Phalange offensive
+    HUMAN_SHIELD_WALL = "HUMAN_SHIELD_WALL"  # Mur de boucliers
+    HUMAN_FORMATION = "HUMAN_FORMATION"      # Formation équilibrée
 
 class RacialFormationType(Enum):
     """Types de formations par stance tactique"""

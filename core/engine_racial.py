@@ -46,9 +46,6 @@ class RacialGameEngine:
         self.battle_start_time = 0
         self.battle_duration = 0
         
-        # *** SURFACE FIGÉE POUR LE DÉCOMPTE ***
-        self.frozen_background = None
-        
         # Afficher l'état du système au démarrage
         RacialUnitBuilder.get_system_status()
         
@@ -77,38 +74,9 @@ class RacialGameEngine:
         self.end_timer = 0
         self.battle_timer = 0  # Reset du timer
         
-        # *** CRÉER UNE CAPTURE DE L'ÉTAT INITIAL ***
-        self._create_frozen_background()
-        
         # Démarrer le décompte
         self.battle_state = BattleState.COUNTDOWN
         self.countdown_manager.start_countdown()
-    
-    def _create_frozen_background(self):
-        """Crée une capture figée de l'état initial pour le décompte"""
-        # Créer une surface de la taille de l'écran
-        self.frozen_background = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT))
-        
-        # Dessiner l'état initial du jeu sur cette surface
-        self._draw_game_state(self.frozen_background)
-    
-    def _draw_game_state(self, surface: pygame.Surface):
-        """Dessine l'état du jeu sur une surface donnée"""
-        # Fond
-        surface.fill(BLACK)
-        
-        # Arène
-        self.arena.draw(surface)
-        
-        # Titres des royaumes avec races
-        self._draw_kingdom_titles(surface)
-        
-        # Score et informations tactiques
-        self._draw_battle_info(surface)
-        
-        # Unités (sans animations)
-        for unit in self.units:
-            unit.draw(surface, self.display.hp_font)
     
     def _draw_kingdom_titles(self, surface: pygame.Surface):
         """Dessine les noms des royaumes avec leurs races"""
@@ -238,8 +206,6 @@ class RacialGameEngine:
             if not self.countdown_manager.update():
                 # Décompte terminé, commencer le combat
                 self.battle_state = BattleState.FIGHTING
-                # Libérer la surface figée
-                self.frozen_background = None
             # Pas de mise à jour des unités/projectiles pendant le décompte
             return
         
@@ -371,27 +337,55 @@ class RacialGameEngine:
         """Dessine le jeu selon l'état SANS clignotement"""
         
         if self.battle_state == BattleState.COUNTDOWN:
-            # *** PENDANT LE DÉCOMPTE : AFFICHER LA SURFACE FIGÉE ***
-            if self.frozen_background:
-                self.screen.blit(self.frozen_background, (0, 0))
+            # *** PENDANT LE DÉCOMPTE : AFFICHAGE DYNAMIQUE AUSSI ***
+            # Fond
+            self.screen.fill(BLACK)
+            
+            # Arène
+            self.arena.draw(self.screen)
+            
+            # Afficher les titres avec les bonnes races
+            self._draw_kingdom_titles(self.screen)
+            
+            # Score et informations tactiques
+            self._draw_battle_info(self.screen)
+            
+            # Unités (immobiles pendant le décompte)
+            for unit in self.units:
+                unit.draw(self.screen, self.display.hp_font)
             
             # Décompte cinématique par-dessus
             self.countdown_manager.draw(self.screen)
         
         else:
             # *** PENDANT LE COMBAT : AFFICHAGE NORMAL DYNAMIQUE ***
-            # Dessiner le jeu normal
-            self.display.draw_frame(
-                self.units,
-                self.projectiles,
-                self.battle_state == BattleState.ENDED,
-                self.winner
-            )
+            # Fond
+            self.screen.fill(BLACK)
+            
+            # Arène
+            self.arena.draw(self.screen)
+            
+            # Toujours afficher les titres des royaumes avec les bonnes races
+            self._draw_kingdom_titles(self.screen)
+            
+            # Score et informations tactiques
+            self._draw_battle_info(self.screen)
+            
+            # Unités et projectiles
+            for unit in self.units:
+                unit.draw(self.screen, self.display.hp_font)
+            
+            for projectile in self.projectiles:
+                projectile.draw(self.screen)
             
             # Dessiner les animations d'attaque
             if self.battle_state == BattleState.FIGHTING:
                 from core.attack_animation import attack_animation_manager
                 attack_animation_manager.draw(self.screen)
+            
+            # Message de fin si nécessaire
+            if self.battle_state == BattleState.ENDED and self.winner:
+                self.display.draw_winner_message(self.winner)
         
         # Afficher les contrôles disponibles
         self._draw_controls()

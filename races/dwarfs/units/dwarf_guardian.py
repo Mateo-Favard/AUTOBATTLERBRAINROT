@@ -155,6 +155,11 @@ class DwarfGuardian(Unit):
         if self.hp <= 0:
             self.hp = 0
             self.is_alive = False
+        
+        from core.sound import SoundManager
+        now = pygame.time.get_ticks()
+        SoundManager.play_hit()
+        self._last_hit_snd = now
     
     def update(self, all_units: List[Unit], arena_bounds, projectiles: List):
         """Override pour régénération bouclier naine"""

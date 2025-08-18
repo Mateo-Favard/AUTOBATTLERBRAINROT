@@ -7,7 +7,7 @@
   
   "base_units": {
     "ORC_WARRIOR": {
-      "max_hp": 140, "damage": 40, "attack_range": 65,
+      "max_hp": 140, "damage": 45, "attack_range": 65,
       "attack_cooldown_max": 30, "dash_speed": 7, "radius": 16,
       "movement_cooldown_max": 30, "line": 0
     },
@@ -17,9 +17,9 @@
       "movement_cooldown_max": 15, "line": 2
     },
     "ORC_WARLORD": {
-      "max_hp": 300, "damage": 50, "attack_range": 75,
+      "max_hp": 300, "damage": 70, "attack_range": 75,
       "attack_cooldown_max": 60, "dash_speed": 6, "radius": 24,
-      "movement_cooldown_max": 45, "line": 0,
+      "movement_cooldown_max": 35, "line": 0,
       "shield_hp": 140, "shield_regen_delay": 180, "shield_regen_rate": 3
     }
   },
@@ -79,11 +79,11 @@
     },
     "defensive": {
       "ORC_WARRIOR": 3,
-      "ORC_WARLORD": 3
+      "ORC_WARLORD": 2
     },
     "balanced": {
-      "ORC_WARRIOR": 4,
-      "ORC_BERSERKER": 1,
+      "ORC_WARRIOR": 3,
+      "ORC_BERSERKER": 2,
       "ORC_WARLORD": 1
     }
   },
