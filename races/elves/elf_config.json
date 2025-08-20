@@ -7,12 +7,12 @@
   
   "base_units": {
     "ELF_RANGER": {
-      "max_hp": 55, "damage": 35, "attack_range": 50,
+      "max_hp": 80, "damage": 45, "attack_range": 50,
       "attack_cooldown_max": 70, "dash_speed": 7, "radius": 11,
       "movement_cooldown_max": 30, "line": 2
     },
     "ELF_HEALER": {
-      "max_hp": 70, "damage": 15, "attack_range": 95,
+      "max_hp": 120, "damage": 15, "attack_range": 95,
       "attack_cooldown_max": 130, "dash_speed": 7, "radius": 14,
       "movement_cooldown_max": 25, "line": 1,
       "heal_amount": 45, "heal_range": 200, "aura_range": 150, "aura_heal": 4
@@ -21,7 +21,7 @@
   
   "unit_modifiers": {
     "WARRIOR": {
-      "max_hp": 0.7, "damage": 0.8, "dash_speed": 1.6,
+      "max_hp": 1.4, "damage": 1.2, "dash_speed": 1.6,
       "attack_cooldown_max": 0.7, "movement_cooldown_max": 0.6
     },
     "ARCHER": {
@@ -74,9 +74,9 @@
     },
     "defensive": {
       "ELF_RANGER": 4,
-      "ELF_HEALER": 4,
+      "ELF_HEALER": 3,
       "ARCHER": 2,
-      "WARRIOR": 3
+      "WARRIOR": 4
     },
     "balanced": {
       "ELF_RANGER": 2,

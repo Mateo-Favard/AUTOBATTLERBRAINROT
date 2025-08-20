@@ -1,0 +1,1 @@
+from races.magma_tribe.magma_tribe_race import MagmaRace

@@ -46,8 +46,8 @@
       "ASSASSIN": 2
     },
     "defensive": {
-      "WARRIOR": 4,
-      "HUMAN_PALADIN": 2,
+      "WARRIOR": 5,
+      "HUMAN_PALADIN": 3,
       "ARCHER": 3
     },
     "balanced": {

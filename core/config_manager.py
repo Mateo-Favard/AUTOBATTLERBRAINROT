@@ -49,7 +49,8 @@ class ConfigManager:
             RaceType.ORC: "races/orcs/orc_config.json",
             RaceType.ELF: "races/elves/elf_config.json",
             RaceType.DWARF: "races/dwarfs/dwarf_config.json",
-            RaceType.HUMAN: "races/humans/human_config.json"
+            RaceType.HUMAN: "races/humans/human_config.json",
+            RaceType.MAGMA: 'races/magma_tribe/magma_tribe_config.json'
         }
         
         for race_type, config_path in race_configs.items():

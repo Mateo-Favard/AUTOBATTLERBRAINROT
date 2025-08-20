@@ -4,7 +4,7 @@ Moteur de jeu racial avec contrôles étendus pour les races et stances
 import pygame
 from typing import List, Optional
 from core.enums import Kingdom, RaceType, RacialFormationType
-from core.projectile import Projectile
+from core.projectile import Projectile, FireProjectile
 from core.arena import Arena
 from core.builder_racial import RacialUnitBuilder
 from core.race_manager import RaceManager
@@ -286,7 +286,21 @@ class RacialGameEngine:
                         unit.take_damage(projectile.damage)
                         self.projectiles.remove(projectile)
                         break
-        
+                
+
+                if isinstance(projectile, FireProjectile):
+                    if (unit.kingdom != projectile.team and
+                        (unit.pos - projectile.pos).length() < (unit.radius + 4)):
+                        
+                        # Appliquer les dégâts
+                        unit.take_damage(projectile.damage)
+                        
+                        # Appliquer la brûlure
+                        if hasattr(projectile, 'burn_effect'):
+                            self._apply_projectile_burn(unit, projectile.burn_effect, projectile)
+                        
+                        self.projectiles.remove(projectile)
+                        break
         # Résolution des collisions entre unités
         for i in range(len(self.units)):
             unit1 = self.units[i]
@@ -364,6 +378,8 @@ class RacialGameEngine:
             
             # Arène
             self.arena.draw(self.screen)
+            from races.magma_tribe.units.magma_chaman import MagmaShaman
+            MagmaShaman.draw_lava_zones(self.screen)
             
             # Toujours afficher les titres des royaumes avec les bonnes races
             self._draw_kingdom_titles(self.screen)
@@ -417,3 +433,24 @@ class RacialGameEngine:
             self.clock.tick(FPS)
         
         pygame.quit()
+
+    def _apply_projectile_burn(self, target, burn_config, source_projectile):
+        """Applique une brûlure depuis un projectile"""
+        from races.magma_tribe.units.magma_warrior import BurnEffect
+        
+        if not hasattr(target, 'burn_effects'):
+            target.burn_effects = []
+            target.burn_flash = 0
+        
+        # Créer un objet factice pour la source
+        class ProjectileSource:
+            def __init__(self):
+                self.kingdom = source_projectile.team
+        
+        new_burn = BurnEffect(
+            burn_config['damage'],
+            burn_config['interval'],
+            burn_config['duration'],
+            ProjectileSource()
+        )
+        target.burn_effects.append(new_burn)

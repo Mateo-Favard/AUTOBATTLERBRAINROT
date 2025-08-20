@@ -105,22 +105,22 @@ class HumanShieldWallFormation(FormationStrategy):
         current_tank = 0
 
         for i in range(paladin_count):
-            y_offset = (current_tank - tank_count / 2) * 35 + 17.5
-            pos = Vector2(start_x, center_y + y_offset)
+            y_offset = (current_tank - paladin_count / 2) * 35 + 17.5
+            pos = Vector2(start_x + direction * 100, center_y + y_offset)
             print(f"[HUMAN_SHIELD_WALL] Ajout Paladin {i+1} à {pos}")
             positions.append((pos, UnitType("HUMAN_PALADIN")))
             current_tank += 1
-
+        current_tank = 0
         for i in range(warrior_count):
-            y_offset = (current_tank - tank_count / 2) * 35 + 17.5
-            pos = Vector2(start_x, center_y + y_offset)
+            y_offset = (current_tank - warrior_count / 2) * 35 + 17.5
+            pos = Vector2(start_x + direction * 140, center_y + y_offset)
             print(f"[HUMAN_SHIELD_WALL] Ajout Warrior {i+1} à {pos}")
             positions.append((pos, UnitType("WARRIOR")))
             current_tank += 1
 
         for i in range(composition.get("ARCHER", 0)):
             y_offset = (i - composition["ARCHER"] / 2) * 40 + 20
-            pos = Vector2(start_x + direction * 50, center_y + y_offset)
+            pos = Vector2(start_x + direction , center_y + y_offset)
             print(f"[HUMAN_SHIELD_WALL] Ajout Archer {i+1} à {pos}")
             positions.append((pos, UnitType("ARCHER")))
 

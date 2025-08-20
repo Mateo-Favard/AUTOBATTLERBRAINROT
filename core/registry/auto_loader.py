@@ -16,6 +16,15 @@ def load_all_units():
     from races.elves.units import elf_ranger, elf_healer_racial
     from races.dwarfs.units import dwarf_guardian, dwarf_ballista, dwarf_crossbowman
     from races.humans.units import human_paladin
+    from races.magma_tribe.units import magma_assassin,magma_chaman,magma_warrior
+    # Import des unités Magma - forcer le chargement des modules
+    try:
+        import races.magma_tribe.units.magma_warrior
+        import races.magma_tribe.units.magma_assassin
+        import races.magma_tribe.units.magma_chaman
+        print("🔥 Unités Magma chargées")
+    except Exception as e:
+        print(f"❌ Erreur lors du chargement des unités Magma: {e}")
     print("🔄 Toutes les unités ont été chargées et enregistrées")
 
 
@@ -30,6 +39,7 @@ def load_all_formations():
     from races.elves.formations import elf_formations
     from races.dwarfs.formations import dwarf_formations
     from races.humans.formations import human_formations
+    from races.magma_tribe.formations import magma_formation
     
     print("🔄 Toutes les formations ont été chargées et enregistrées")
 
@@ -42,6 +52,7 @@ def load_all_races():
     from races.elves import elf_race
     from races.dwarfs import dwarf_race
     from races.humans import human_race
+    from races.magma_tribe import magma_tribe_race
     print("🔄 Toutes les races ont été chargées et enregistrées")
 
 

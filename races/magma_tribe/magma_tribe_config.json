@@ -1,0 +1,78 @@
+{
+  "race_info": {
+    "name": "Magma Tribe",
+    "color": [255, 140, 0],
+    "description": "Maîtres du feu et de la lave, infligeant des dégâts continus"
+  },
+  
+  "base_units": {
+    "MAGMA_WARRIOR": {
+      "max_hp": 200, "damage": 60, "attack_range": 60,
+      "attack_cooldown_max": 35, "dash_speed": 6.5, "radius": 15,
+      "movement_cooldown_max": 25, "line": 0
+    },
+    "MAGMA_ASSASSIN": {
+      "max_hp": 100, "damage": 70, "attack_range": 40,
+      "attack_cooldown_max": 25, "dash_speed": 10, "radius": 12,
+      "movement_cooldown_max": 18, "line": 2
+    },
+    "MAGMA_SHAMAN": {
+      "max_hp": 125, "damage": 18, "attack_range": 275,
+      "attack_cooldown_max": 40, "dash_speed": 5, "radius": 13,
+      "movement_cooldown_max": 30, "line": 1
+    }
+  },
+  
+  "unit_modifiers": {
+    "WARRIOR": {
+      "max_hp": 0.9, "damage": 0.95, "dash_speed": 1.0,
+      "attack_cooldown_max": 1.0, "movement_cooldown_max": 1.0
+    },
+    "ARCHER": {
+      "max_hp": 0.85, "damage": 1.0, "dash_speed": 0.95,
+      "attack_cooldown_max": 1.05, "movement_cooldown_max": 1.0
+    },
+    "ASSASSIN": {
+      "max_hp": 0.8, "damage": 1.1, "dash_speed": 1.05,
+      "attack_cooldown_max": 0.9, "movement_cooldown_max": 0.95
+    },
+    "MAGMA_WARRIOR": {
+      "max_hp": 1.0, "damage": 1.0, "dash_speed": 1.0,
+      "attack_cooldown_max": 1.0, "movement_cooldown_max": 1.0
+    },
+    "MAGMA_ASSASSIN": {
+      "max_hp": 1.0, "damage": 1.0, "dash_speed": 1.0,
+      "attack_cooldown_max": 1.0, "movement_cooldown_max": 1.0
+    },
+    "MAGMA_SHAMAN": {
+      "max_hp": 1.0, "damage": 1.0, "dash_speed": 1.0,
+      "attack_cooldown_max": 1.0, "movement_cooldown_max": 1.0
+    }
+  },
+  
+  "army_compositions": {
+    "aggressive": {
+      "MAGMA_WARRIOR": 3,
+      "MAGMA_ASSASSIN": 3,
+      "MAGMA_SHAMAN": 1,
+      "ARCHER": 1
+    },
+    "defensive": {
+      "MAGMA_WARRIOR": 4,
+      "MAGMA_SHAMAN": 2,
+      "MAGMA_ASSASSIN": 1,
+      "ARCHER": 1
+    },
+    "balanced": {
+      "MAGMA_WARRIOR": 4,
+      "MAGMA_SHAMAN": 2,
+      "MAGMA_ASSASSIN": 2
+    }
+  },
+  
+  "formations": {
+    "aggressive": "MAGMA_LAVA_RUSH",
+    "defensive": "MAGMA_INCANDESCENT",
+    "balanced": "MAGMA_EMBER_LINE"
+  }
+}

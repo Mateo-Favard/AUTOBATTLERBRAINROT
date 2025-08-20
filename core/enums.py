@@ -10,7 +10,7 @@ class RaceType(Enum):
     ELF = "ELF"
     HUMAN = "HUMAN"        # Future extension
     DWARF = "DWARF"        # Future extension
-    UNDEAD = "UNDEAD"      # Future extension
+    MAGMA = "MAGMA"      # Future extension
 
 class UnitType(Enum):
     # Unités communes
@@ -34,6 +34,10 @@ class UnitType(Enum):
     
     # Unités spécifiques Humains
     HUMAN_PALADIN = "HUMAN_PALADIN"         # Paladin avec aura de bouclier
+
+    MAGMA_WARRIOR = "MAGMA_WARRIOR"     # Guerrier avec DoT
+    MAGMA_ASSASSIN = "MAGMA_ASSASSIN"   # Assassin Cendré
+    MAGMA_SHAMAN = "MAGMA_SHAMAN" 
     
     # Legacy (pour compatibilité)
     WARLORD = "WARLORD"
@@ -73,6 +77,10 @@ class FormationType(Enum):
     HUMAN_PHALANX = "HUMAN_PHALANX"     # Phalange offensive
     HUMAN_SHIELD_WALL = "HUMAN_SHIELD_WALL"  # Mur de boucliers
     HUMAN_FORMATION = "HUMAN_FORMATION"      # Formation équilibrée
+
+    MAGMA_EMBER_LINE = "MAGMA_EMBER_LINE"           # Ligne de Braises
+    MAGMA_LAVA_RUSH = "MAGMA_LAVA_RUSH"            # Ruée de Lave
+    MAGMA_INCANDESCENT = "MAGMA_INCANDESCENT"
 
 class RacialFormationType(Enum):
     """Types de formations par stance tactique"""
