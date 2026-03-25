@@ -1,0 +1,52 @@
+{
+  "display": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 45
+  },
+  "teams": {
+    "red": {
+      "color": [220, 60, 60],
+      "composition": { "warrior": 3, "archer": 2, "mage": 1 }
+    },
+    "blue": {
+      "color": [60, 100, 220],
+      "composition": { "warrior": 3, "archer": 2, "mage": 1 }
+    }
+  },
+  "units": {
+    "warrior": {
+      "hp": 120,
+      "damage": 25,
+      "range": 40,
+      "speed": 3.0,
+      "cooldown": 30,
+      "radius": 14,
+      "projectile_speed": 20.0
+    },
+    "archer": {
+      "hp": 60,
+      "damage": 18,
+      "range": 200,
+      "speed": 4.0,
+      "cooldown": 45,
+      "radius": 10,
+      "projectile_speed": 12.0
+    },
+    "mage": {
+      "hp": 50,
+      "damage": 30,
+      "range": 150,
+      "speed": 2.0,
+      "cooldown": 60,
+      "radius": 10,
+      "projectile_speed": 8.0,
+      "aoe_radius": 50
+    }
+  },
+  "ai": {
+    "model_path": "models/qwen-2b.gguf",
+    "max_tokens": 20,
+    "temperature": 0.7
+  }
+}
